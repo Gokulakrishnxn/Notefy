@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notefy docs</title>
+    <meta
+      name="description"
+      content="How to install Notefy, document an app, keep env files, connect Google Calendar and host it for your team."
+    />
+    <meta property="og:title" content="Notefy docs" />
+    <meta
+      property="og:description"
+      content="How to install Notefy, document an app, keep env files, connect Google Calendar and host it for your team."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="images/icon-192.png" />
+    <link
+      rel="preload"
+      href="Inter.var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><svg
+            width="30"
+            height="30"
+            viewBox="205 205 615 615"
+            aria-hidden="true"
+          >
+            <path
+              fill="#191918"
+              fill-rule="evenodd"
+              d="M349 205h251l188 185v317a112 112 0 0 1-112 112H349a112 112 0 0 1-112-112V317a112 112 0 0 1 112-112Zm34 177v292h65V497l129 177h65V447h-65v112L448 382Z"
+            /></svg
+          >Notefy</a
+        >
+        <button
+          class="menu"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+        <nav class="links" id="links" aria-label="Main">
+          <a href="index.html#features">Features</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+          <a href="changelog.html">Changelog</a>
+          <a class="github" href="https://github.com/Gokulakrishnxn/Notefy"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"
+              /></svg
+            >GitHub</a
+          >
+          <a class="button" href="docs.html#quick-start">Get Notefy</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap docs">
+      <details class="side" open>
+        <summary>On this page</summary>
+        <nav aria-label="Docs">
+          <b>Get started</b>
+          <a href="#quick-start">Quick start</a>
+          <a href="#commands">Everyday commands</a>
+          <a href="#back-up">Back up your pages</a>
+          <b>Use Notefy</b>
+          <a href="#app-docs">Document an app</a>
+          <a href="#views">Views</a>
+          <a href="#properties">Properties</a>
+          <a href="#envs">Env files</a>
+          <a href="#spaces">Company space and personal</a>
+          <b>Set up</b>
+          <a href="#passwords">Sign-in and passwords</a>
+          <a href="#google-calendar">Google Calendar</a>
+          <a href="#hosting">Host it for a team</a>
+          <b>Help</b>
+          <a href="#problems">Fix a problem</a>
+          <a href="#contribute">Change the code</a>
+          <a href="#license">License</a>
+        </nav>
+      </details>
+      <article class="prose">
+        <h1>Notefy docs</h1>
+        <p class="lead">
+          Everything you need to run Notefy and document your first app.
+        </p>
+        <section id="quick-start">
+          <h2>Quick start</h2>
+          <p>
+            You need
+            <a href="https://www.docker.com/products/docker-desktop/"
+              >Docker Desktop</a
+            >, or Docker with the Compose plugin, and about 8 GB of memory for
+            the first build.
+          </p>
+          <ol>
+            <li>Install Docker Desktop and open it.</li>
+            <li>Open a terminal and run these commands:</li>
+          </ol>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>git clone https://github.com/Gokulakrishnxn/Notefy.git
+cd Notefy
+docker compose -f docker-compose.local.yml up -d --build</code></pre>
+          </div>
+          <ol start="3">
+            <li>
+              Open <a href="http://localhost:3000">localhost:3000</a>, create
+              your workspace and choose a password.
+            </li>
+          </ol>
+          <p>The first build takes a while. Later starts are quick.</p>
+        </section>
+        <section id="commands">
+          <h2>Everyday commands</h2>
+          <p>Run these inside the <code>Notefy</code> folder.</p>
+          <h3>Stop Notefy and keep your pages</h3>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>docker compose -f docker-compose.local.yml stop</code></pre>
+          </div>
+          <h3>Start it again</h3>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>docker compose -f docker-compose.local.yml start</code></pre>
+          </div>
+          <h3>Update to the latest version</h3>
+          <div class="command">
+            <pre tabindex="0"><code>git pull
+docker compose -f docker-compose.local.yml up -d --build</code></pre>
+          </div>
+          <p class="note">
+            Do not add <code>-v</code> to a <code>down</code> command. It
+            deletes the database with all your pages.
+          </p>
+        </section>
+        <section id="back-up">
+          <h2>Back up your pages</h2>
+          <p>
+            Save the database and the uploaded files next to the project. Keep
+            the copies somewhere safe, since they hold everything in your
+            workspace.
+          </p>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>docker compose -f docker-compose.local.yml exec -T postgres pg_dump -U notefy notefy &gt; notefy-backup.sql
+docker compose -f docker-compose.local.yml cp notefy:/var/lib/notefy/data ./notefy-files</code></pre>
+          </div>
+        </section>
+        <section id="app-docs">
+          <h2>Document an app</h2>
+          <p>
+            On the home page, choose <b>App docs</b>, type the name of your app
+            and continue. Notefy creates a collection with eight pages.
+          </p>
+          <dl class="defs">
+            <div>
+              <dt>App overview</dt>
+              <dd>What the app does and who it is for</dd>
+            </div>
+            <div>
+              <dt>Product requirements</dt>
+              <dd>What it has to do</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>How its parts fit together</dd>
+            </div>
+            <div>
+              <dt>API reference</dt>
+              <dd>How other code talks to it</dd>
+            </div>
+            <div>
+              <dt>Decision record</dt>
+              <dd>What you decided, and why</dd>
+            </div>
+            <div>
+              <dt>How-to guide</dt>
+              <dd>Steps for a common task</dd>
+            </div>
+            <div>
+              <dt>Runbook</dt>
+              <dd>What to do when something breaks</dd>
+            </div>
+            <div>
+              <dt>Release notes</dt>
+              <dd>What changed in each version</dd>
+            </div>
+          </dl>
+          <p>
+            To add one of these pages to a collection you already have, use
+            <b>New from template</b>.
+          </p>
+        </section>
+        <section id="views">
+          <h2>Views</h2>
+          <p>
+            The tabs at the top of a collection show the same pages in different
+            ways.
+          </p>
+          <dl class="defs">
+            <div>
+              <dt>Overview</dt>
+              <dd>An introduction you write yourself</dd>
+            </div>
+            <div>
+              <dt>Documents</dt>
+              <dd>A plain list you can sort</dd>
+            </div>
+            <div>
+              <dt>Table</dt>
+              <dd>Pages as rows, with their properties as columns</dd>
+            </div>
+            <div>
+              <dt>Board</dt>
+              <dd>
+                Pages as cards, grouped by status. Drag a card to change its
+                status.
+              </dd>
+            </div>
+            <div>
+              <dt>Gallery</dt>
+              <dd>Pages as cards with a preview</dd>
+            </div>
+            <div>
+              <dt>Calendar</dt>
+              <dd>Pages on the date you give them</dd>
+            </div>
+          </dl>
+          <img
+            class="shot"
+            src="images/board.webp"
+            width="1800"
+            height="1080"
+            loading="lazy"
+            alt="Board with cards grouped by status"
+          />
+        </section>
+        <section id="properties">
+          <h2>Properties</h2>
+          <p>
+            Properties are the details of a page, such as its status, type,
+            owner and review date. Choose <b>Add a property</b> on a page, or
+            the plus at the end of a table, to add your own.
+          </p>
+          <p>
+            A property can be text, a number, a select or multi-select, a
+            status, a date, a person, a checkbox or a URL.
+          </p>
+          <p>
+            To change the order of columns, drag a column header in the table.
+            You can also open its menu and choose <b>Move left</b> or
+            <b>Move right</b>.
+          </p>
+        </section>
+        <section id="envs">
+          <h2>Env files</h2>
+          <p>
+            In a collection, use the plus beside the tabs and choose
+            <b>Add envs</b>. Paste a whole <code>.env</code> file, or type one
+            variable per line, and pick its environment.
+          </p>
+          <ul>
+            <li>
+              Values are encrypted when saved and hidden on the page. Use the
+              eye to show one.
+            </li>
+            <li>Copy a single value, or copy and download the whole file.</li>
+            <li>Only managers of the collection can open production files.</li>
+          </ul>
+          <img
+            class="shot"
+            src="images/envs.webp"
+            width="1800"
+            height="1080"
+            loading="lazy"
+            alt="Env files grouped by environment, with hidden values"
+          />
+        </section>
+        <section id="spaces">
+          <h2>Company space and personal</h2>
+          <p>
+            The sidebar has two parts. <b>Company space</b> holds the
+            collections you share, and each one can be open to the workspace or
+            only to the people you invite.
+          </p>
+          <p>
+            <b>Personal</b> holds your own docs. Only you can see them, until
+            you share one.
+          </p>
+        </section>
+        <section id="passwords">
+          <h2>Sign-in and passwords</h2>
+          <p>
+            People sign in with an email address and a password of at least 8
+            characters. You can change yours in <b>Settings</b>, under
+            <b>Profile</b>.
+          </p>
+          <h3>Forgot your password?</h3>
+          <p>
+            Choose <b>Forgot password?</b> on the login page. When Notefy runs
+            on your own computer, the email arrives in a local inbox at
+            <a href="http://localhost:8025">localhost:8025</a> and never leaves
+            your computer.
+          </p>
+          <p>You can also set a password from the terminal:</p>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>docker compose -f docker-compose.local.yml exec notefy node build/server/scripts/set-password.js</code></pre>
+          </div>
+        </section>
+        <section id="google-calendar">
+          <h2>Google Calendar</h2>
+          <p>
+            This is optional. It needs a key from Google, once for the
+            workspace. After that, everyone connects their own account, and only
+            you can see your events.
+          </p>
+          <ol>
+            <li>
+              In the
+              <a href="https://console.cloud.google.com">Google Cloud console</a
+              >, create a project and enable the Google Calendar API.
+            </li>
+            <li>
+              Create an OAuth client of the type Web application, with this
+              redirect address:
+            </li>
+          </ol>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>http://localhost:3000/api/googleCalendar.callback</code></pre>
+          </div>
+          <ol start="3">
+            <li>
+              Create a file named <code>.env</code> beside
+              <code>docker-compose.local.yml</code>, with your two keys:
+            </li>
+          </ol>
+          <div class="command">
+            <pre tabindex="0"><code>GOOGLE_CALENDAR_CLIENT_ID=
+GOOGLE_CALENDAR_CLIENT_SECRET=</code></pre>
+          </div>
+          <ol start="4">
+            <li>Start Notefy again:</li>
+          </ol>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>docker compose -f docker-compose.local.yml up -d</code></pre>
+          </div>
+          <ol start="5">
+            <li>
+              In <b>Settings</b>, open <b>Google Calendar</b> and choose
+              <b>Connect</b>.
+            </li>
+          </ol>
+          <p>
+            Notefy adds pages that have a date, and cannot change events that
+            are already in your calendar.
+          </p>
+        </section>
+        <section id="hosting">
+          <h2>Host it for a team</h2>
+          <p class="note">
+            Do not use <code>docker-compose.local.yml</code> on a server. Its
+            secret keys are public, so anyone could sign in.
+          </p>
+          <p>
+            Notefy is hosted the same way as Outline. Follow the
+            <a href="https://docs.getoutline.com/s/hosting/"
+              >Outline hosting guide</a
+            >, and build the image from this repository. All settings are
+            explained in
+            <a
+              href="https://github.com/Gokulakrishnxn/Notefy/blob/main/.env.sample"
+              >.env.sample</a
+            >. These are the ones to start with:
+          </p>
+          <dl class="defs">
+            <div>
+              <dt><code>URL</code></dt>
+              <dd>The public address of your workspace, with https</dd>
+            </div>
+            <div>
+              <dt><code>SECRET_KEY</code></dt>
+              <dd>A long random key that only you know</dd>
+            </div>
+            <div>
+              <dt><code>UTILS_SECRET</code></dt>
+              <dd>A second random key</dd>
+            </div>
+            <div>
+              <dt><code>DATABASE_URL</code></dt>
+              <dd>Your PostgreSQL database</dd>
+            </div>
+            <div>
+              <dt><code>REDIS_URL</code></dt>
+              <dd>Your Redis server</dd>
+            </div>
+            <div>
+              <dt><code>SMTP_HOST</code></dt>
+              <dd>The email service that sends invites and password resets</dd>
+            </div>
+          </dl>
+          <p>Create each random key with this command:</p>
+          <div class="command">
+            <pre tabindex="0"><code>openssl rand -hex 32</code></pre>
+          </div>
+          <p>Set up backups before you invite people.</p>
+        </section>
+        <section id="problems">
+          <h2>Fix a problem</h2>
+          <h3>The port is already in use</h3>
+          <p>Start Notefy on another port, then open that address:</p>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>NOTEFY_PORT=3005 docker compose -f docker-compose.local.yml up -d</code></pre>
+          </div>
+          <h3>The build stops or is killed</h3>
+          <p>
+            Docker probably ran out of memory. In Docker Desktop, open
+            <b>Settings</b>, then <b>Resources</b>, and allow 8 GB or more.
+          </p>
+          <h3>An email does not arrive</h3>
+          <p>
+            On your own computer, emails only go to
+            <a href="http://localhost:8025">localhost:8025</a>, never to your
+            real inbox.
+          </p>
+          <h3>The page does not open</h3>
+          <p>Look at the last messages from the server:</p>
+          <div class="command">
+            <pre
+              tabindex="0"
+            ><code>docker compose -f docker-compose.local.yml logs --tail 50 notefy</code></pre>
+          </div>
+          <p>
+            Still stuck?
+            <a href="https://github.com/Gokulakrishnxn/Notefy/issues"
+              >Open an issue on GitHub</a
+            >
+            with those messages, after removing anything private.
+          </p>
+        </section>
+        <section id="contribute">
+          <h2>Change the code</h2>
+          <p>
+            Notefy is written in TypeScript with React, Koa, PostgreSQL and
+            Redis. The
+            <a
+              href="https://github.com/Gokulakrishnxn/Notefy/blob/main/docs/ARCHITECTURE.md"
+              >architecture document</a
+            >
+            shows where things are, and the
+            <a href="https://github.com/Gokulakrishnxn/Notefy#development"
+              >README</a
+            >
+            covers tests and migrations.
+          </p>
+          <p>
+            Send a change as a pull request to the <code>main</code> branch.
+          </p>
+        </section>
+        <section id="license">
+          <h2>License</h2>
+          <p>
+            Notefy uses the
+            <a href="https://github.com/Gokulakrishnxn/Notefy/blob/main/LICENSE"
+              >Business Source License 1.1</a
+            >, the same as Outline. You can read, change and run it for yourself
+            or your own team. You cannot offer it to others as a commercial
+            document service.
+          </p>
+          <p>
+            This is a source available license, not an open source one. It
+            changes to Apache 2.0 on December 22, 2030.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="brand" href="index.html"
+              ><svg
+                width="30"
+                height="30"
+                viewBox="205 205 615 615"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#191918"
+                  fill-rule="evenodd"
+                  d="M349 205h251l188 185v317a112 112 0 0 1-112 112H349a112 112 0 0 1-112-112V317a112 112 0 0 1 112-112Zm34 177v292h65V497l129 177h65V447h-65v112L448 382Z"
+                /></svg
+              >Notefy</a
+            >
+            <p>A calm workspace for documenting your apps.</p>
+          </div>
+          <div>
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#features">Features</a></li>
+              <li><a href="index.html#views">Views</a></li>
+              <li><a href="changelog.html">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Docs</h2>
+            <ul>
+              <li><a href="docs.html#quick-start">Quick start</a></li>
+              <li><a href="docs.html#google-calendar">Google Calendar</a></li>
+              <li><a href="docs.html#hosting">Host for a team</a></li>
+              <li><a href="docs.html#problems">Fix a problem</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Code</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/Gokulakrishnxn/Notefy">GitHub</a>
+              </li>
+              <li>
+                <a href="https://github.com/Gokulakrishnxn/Notefy/issues"
+                  >Report a problem</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Gokulakrishnxn/Notefy/blob/main/LICENSE"
+                  >License</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="legal">
+          Notefy changes © 2026 Gokulakrishnan. Notefy is based on
+          <a href="https://github.com/outline/outline">Outline</a>, © General
+          Outline, Inc., and uses the same Business Source License 1.1. It is
+          not affiliated with Outline or Notion.
+        </p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>
