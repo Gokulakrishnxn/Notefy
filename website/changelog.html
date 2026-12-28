@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notefy changelog</title>
+    <meta name="description" content="What’s new in Notefy." />
+    <meta property="og:title" content="Notefy changelog" />
+    <meta property="og:description" content="What’s new in Notefy." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="images/icon-192.png" />
+    <link
+      rel="preload"
+      href="Inter.var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><svg
+            width="30"
+            height="30"
+            viewBox="205 205 615 615"
+            aria-hidden="true"
+          >
+            <path
+              fill="#191918"
+              fill-rule="evenodd"
+              d="M349 205h251l188 185v317a112 112 0 0 1-112 112H349a112 112 0 0 1-112-112V317a112 112 0 0 1 112-112Zm34 177v292h65V497l129 177h65V447h-65v112L448 382Z"
+            /></svg
+          >Notefy</a
+        >
+        <button
+          class="menu"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+        <nav class="links" id="links" aria-label="Main">
+          <a href="index.html#features">Features</a>
+          <a href="docs.html">Docs</a>
+          <a href="changelog.html" aria-current="page">Changelog</a>
+          <a class="github" href="https://github.com/Gokulakrishnxn/Notefy"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"
+              /></svg
+            >GitHub</a
+          >
+          <a class="button" href="docs.html#quick-start">Get Notefy</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap log">
+      <h1>Changelog</h1>
+      <p class="lead">
+        What’s new in Notefy. Every single change is in the
+        <a href="https://github.com/Gokulakrishnxn/Notefy/commits/main"
+          >history on GitHub</a
+        >.
+      </p>
+      <div class="day">
+        <time datetime="2026-12-28">December 28, 2026</time>
+        <div>
+          <article class="entry" id="google-calendar">
+            <h2>Google Calendar on your collections</h2>
+            <p>
+              Connect your own Google account to see your events on a
+              collection’s calendar.
+            </p>
+            <ul>
+              <li>Pages with a date can be added to your Google Calendar.</li>
+              <li>
+                Each person connects their own account, and only you see your
+                events.
+              </li>
+              <li>
+                Notefy cannot change events that are already in your calendar.
+              </li>
+              <li>
+                It needs a Google key first. See
+                <a href="docs.html#google-calendar">how to set it up</a>.
+              </li>
+            </ul>
+            <img
+              class="shot"
+              src="images/calendar.webp"
+              width="1800"
+              height="1080"
+              loading="lazy"
+              alt="Month calendar showing pages on their review date"
+            />
+          </article>
+          <article class="entry" id="passwords">
+            <h2>Sign in with email and password</h2>
+            <p>
+              Sign in with a password instead of waiting for a link by email.
+            </p>
+            <ul>
+              <li>
+                Reset a forgotten password by email, or from the terminal.
+              </li>
+              <li>Change your password in your profile settings.</li>
+              <li>Email addresses work with any capital letters.</li>
+            </ul>
+          </article>
+          <article class="entry" id="home">
+            <h2>A new home page, and one design everywhere</h2>
+            <p>
+              Home now starts with what you want to make, with your latest docs
+              and collections below.
+            </p>
+            <ul>
+              <li>
+                Collections, documents, settings and drafts share the same
+                titles and spacing.
+              </li>
+              <li>
+                The sidebar is lighter, and separates the company space from
+                your personal docs.
+              </li>
+              <li>
+                The insights card of a document is a short list of properties.
+              </li>
+            </ul>
+            <img
+              class="shot"
+              src="images/home.webp"
+              width="1800"
+              height="1080"
+              loading="lazy"
+              alt="Home page with tiles to start a doc, app docs, a template, a collection or an import"
+            />
+          </article>
+          <article class="entry" id="envs">
+            <h2>Env files beside your docs</h2>
+            <p>
+              Collections can have an Envs tab for the variables of development,
+              staging and production.
+            </p>
+            <ul>
+              <li>
+                Values are encrypted when saved, and hidden until you show them.
+              </li>
+              <li>
+                Paste a whole file, then copy or download it when you need it.
+              </li>
+              <li>Only managers of a collection can open production files.</li>
+            </ul>
+            <img
+              class="shot"
+              src="images/envs.webp"
+              width="1800"
+              height="1080"
+              loading="lazy"
+              alt="Env files grouped by environment, with hidden values"
+            />
+          </article>
+          <article class="entry" id="views">
+            <h2>Better tables, boards and calendars</h2>
+            <p>
+              Collection views were redesigned to work on every screen size.
+            </p>
+            <ul>
+              <li>Move table columns by dragging them, or from their menu.</li>
+              <li>Views without pages explain what to do next.</li>
+              <li>
+                Fixed: new table columns no longer collapse when other columns
+                have a set width.
+              </li>
+              <li>
+                Fixed: the header and tabs stay in place when you switch tabs.
+              </li>
+            </ul>
+            <img
+              class="shot"
+              src="images/table.webp"
+              width="1800"
+              height="1080"
+              loading="lazy"
+              alt="Table of pages with status, type, owner and review date"
+            />
+          </article>
+          <article class="entry" id="updates">
+            <h2>Updated packages</h2>
+            <p>
+              Nineteen package updates, including the editor, the server and the
+              email sender.
+            </p>
+          </article>
+          <article class="entry" id="first">
+            <h2>The first version of Notefy</h2>
+            <p>
+              Notefy starts from
+              <a href="https://github.com/outline/outline">Outline</a>, with a
+              new design and ready-made docs for apps.
+            </p>
+            <ul>
+              <li>Eight ready-made pages for every app.</li>
+              <li>Table, board, gallery and calendar views with properties.</li>
+              <li>
+                One file to run everything on your own computer with Docker.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="brand" href="index.html"
+              ><svg
+                width="30"
+                height="30"
+                viewBox="205 205 615 615"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#191918"
+                  fill-rule="evenodd"
+                  d="M349 205h251l188 185v317a112 112 0 0 1-112 112H349a112 112 0 0 1-112-112V317a112 112 0 0 1 112-112Zm34 177v292h65V497l129 177h65V447h-65v112L448 382Z"
+                /></svg
+              >Notefy</a
+            >
+            <p>A calm workspace for documenting your apps.</p>
+          </div>
+          <div>
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#features">Features</a></li>
+              <li><a href="index.html#views">Views</a></li>
+              <li><a href="changelog.html">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Docs</h2>
+            <ul>
+              <li><a href="docs.html#quick-start">Quick start</a></li>
+              <li><a href="docs.html#google-calendar">Google Calendar</a></li>
+              <li><a href="docs.html#hosting">Host for a team</a></li>
+              <li><a href="docs.html#problems">Fix a problem</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Code</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/Gokulakrishnxn/Notefy">GitHub</a>
+              </li>
+              <li>
+                <a href="https://github.com/Gokulakrishnxn/Notefy/issues"
+                  >Report a problem</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Gokulakrishnxn/Notefy/blob/main/LICENSE"
+                  >License</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="legal">
+          Notefy changes © 2026 Gokulakrishnan. Notefy is based on
+          <a href="https://github.com/outline/outline">Outline</a>, © General
+          Outline, Inc., and uses the same Business Source License 1.1. It is
+          not affiliated with Outline or Notion.
+        </p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>
