@@ -51,6 +51,7 @@ import Notices from "./components/Notices";
 import Overview from "./components/Overview";
 import { CollectionMeta } from "./components/CollectionMeta";
 import { Header } from "./components/Header";
+import { COLLECTION_WIDTH } from "./constants";
 import usePersistedState from "~/hooks/usePersistedState";
 import useCurrentUser from "~/hooks/useCurrentUser";
 import { ProsemirrorDataHelper } from "@shared/utils/ProsemirrorDataHelper";
@@ -149,7 +150,6 @@ const CollectionScene = observer(function CollectionScene_() {
   const tabParam = currentPath.split("/").pop();
   const layout =
     databaseTabs.find((tab) => tab === tabParam) ?? CollectionTab.Table;
-  const isDatabase = !collection.isArchived && layout === tabParam;
 
   const showOverview = can.update || hasDescription;
 
@@ -193,10 +193,7 @@ const CollectionScene = observer(function CollectionScene_() {
         disabled={!can.createDocument}
         collectionId={collection.id}
       >
-        <CenteredContent
-          maxWidth={isDatabase ? "1200px" : undefined}
-          withStickyHeader
-        >
+        <CenteredContent maxWidth={COLLECTION_WIDTH} withStickyHeader>
           <Notices collection={collection} />
           <Header
             collection={collection}
@@ -372,7 +369,7 @@ const CollectionScene = observer(function CollectionScene_() {
 });
 
 const Loading = () => (
-  <CenteredContent>
+  <CenteredContent maxWidth={COLLECTION_WIDTH}>
     <Heading>
       <PlaceholderText height={35} />
     </Heading>

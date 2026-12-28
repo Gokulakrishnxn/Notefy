@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import styled from "styled-components";
 import { richExtensions } from "@shared/editor/nodes";
+import { EditorStyleHelper } from "@shared/editor/styles/EditorStyleHelper";
 import { s } from "@shared/styles";
 import { breakpoint } from "@shared/styles/breakpoint";
 import { ProsemirrorDataHelper } from "@shared/utils/ProsemirrorDataHelper";
@@ -20,6 +21,7 @@ import usePolicy from "~/hooks/usePolicy";
 import useStores from "~/hooks/useStores";
 import type { Properties } from "~/types";
 import CodeWordBreak from "@shared/editor/extensions/CodeWordBreak";
+import { COLLECTION_WIDTH } from "../constants";
 
 const extensions = [CodeWordBreak, ...withUIExtensions(richExtensions)];
 
@@ -116,7 +118,19 @@ const EditorWrapper = styled.div`
   padding: 0 16px;
 
   ${breakpoint("tablet")`
+    /* keeps lines readable, the page is wider than a document */
+    max-width: ${EditorStyleHelper.documentWidth};
     padding: 0;
+
+    /* full width blocks are placed from the center of the page, the editor is at its start */
+    --editor-offset: calc(
+      max(0px, min(${COLLECTION_WIDTH}, 100cqi - 88px) - ${EditorStyleHelper.documentWidth}) / 2
+    );
+    --full-width-transform-offset: var(--editor-offset);
+
+    &:dir(rtl) {
+      --full-width-transform-offset: calc(var(--editor-offset) * -1);
+    }
   `};
 `;
 
