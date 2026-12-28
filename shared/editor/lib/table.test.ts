@@ -8,6 +8,7 @@ import {
   getCellSpan,
   getCellsStartingInColumn,
   getCellsStartingInRow,
+  getColumnWidthsAfterInsert,
   isValidCellAlignment,
   isValidCellMarks,
   isValidCellSpan,
@@ -356,5 +357,70 @@ describe("cellWidget", () => {
     expect(widget.from).toBe(2);
     expect(widget.spec.side).toBe(-1);
     expect(widget.spec.key).toBe("grip");
+  });
+});
+
+describe("getColumnWidthsAfterInsert", () => {
+  it("makes room when the columns already fill the space", () => {
+    expect(getColumnWidthsAfterInsert([240, 240, 240], 3, 720)).toEqual([
+      180,
+      180,
+      180,
+      null,
+    ]);
+  });
+
+  it("takes more space from wider columns", () => {
+    expect(getColumnWidthsAfterInsert([400, 200, 200], 1, 800)).toEqual([
+      280,
+      200,
+      160,
+      null,
+    ]);
+  });
+
+  it("does not shrink a column until its content is clamped", () => {
+    expect(getColumnWidthsAfterInsert([540, 120, 60], 3, 720)).toEqual([
+      367,
+      112,
+      60,
+      null,
+    ]);
+  });
+
+  it("makes room when flexible columns are too narrow", () => {
+    expect(getColumnWidthsAfterInsert([240, 240, null, null], 4, 720)).toEqual([
+      177,
+      177,
+      111,
+      111,
+      null,
+    ]);
+  });
+
+  it("does not change widths when there is enough room", () => {
+    expect(
+      getColumnWidthsAfterInsert([240, 240, null], 3, 720)
+    ).toBeUndefined();
+  });
+
+  it("does not change widths when no column has one", () => {
+    expect(getColumnWidthsAfterInsert([null, null], 2, 100)).toBeUndefined();
+  });
+
+  it("does not change widths when the space is unknown", () => {
+    expect(getColumnWidthsAfterInsert([240, 240], 2, 0)).toBeUndefined();
+  });
+
+  it("scrolls instead of making columns too narrow", () => {
+    expect(
+      getColumnWidthsAfterInsert([120, 120, 120, 120, 120, 120], 6, 690)
+    ).toEqual([120, 120, 120, 120, 120, 120, 100]);
+  });
+
+  it("keeps the widths of a table that already scrolls", () => {
+    expect(getColumnWidthsAfterInsert([500, 500, null], 0, 720)).toEqual([
+      100, 500, 500, 100,
+    ]);
   });
 });

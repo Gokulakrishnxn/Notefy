@@ -505,3 +505,67 @@ function measureSpan(
 
   return sizes.every((size) => size > 0) ? sizes : undefined;
 }
+
+/** The narrowest that the table view renders a column without a width, in pixels. */
+const minRenderedColumnWidth = 25;
+
+/**
+ * Calculates the width of every column after a column is inserted, so that the
+ * new column does not collapse when the others already take up the space.
+ *
+ * Existing columns shrink to make room, but not so far that their content gets
+ * clamped. When there is no room, or the table is already wider than the space,
+ * the columns keep their widths and the table scrolls.
+ *
+ * @param widths the width of each existing column, null if it has no set width.
+ * @param position the index that the column is inserted at.
+ * @param available the width that the table can use without scrolling.
+ * @returns the width of each column including the new one, or undefined if no
+ * width has to change.
+ */
+export function getColumnWidthsAfterInsert(
+  widths: (number | null)[],
+  position: number,
+  available: number
+): (number | null)[] | undefined {
+  // Without set widths the browser shares the space between the columns.
+  if (available <= 0 || widths.every((width) => width === null)) {
+    return undefined;
+  }
+
+  const fixed = widths.reduce<number>((sum, width) => sum + (width ?? 0), 0);
+  const flexibleCount = widths.filter((width) => width === null).length;
+  const remaining = available - fixed;
+
+  if (remaining / (flexibleCount + 1) >= narrowColumnWidth) {
+    return undefined;
+  }
+
+  const newWidth = Math.floor(available / (widths.length + 1));
+  const fits = remaining >= flexibleCount * minRenderedColumnWidth;
+
+  if (!fits || newWidth < narrowColumnWidth) {
+    const result = widths.map(
+      (width) =>
+        width ??
+        Math.max(narrowColumnWidth, Math.floor(remaining / flexibleCount))
+    );
+    result.splice(position, 0, narrowColumnWidth);
+    return result;
+  }
+
+  // Wider columns give up more, narrow columns keep their width.
+  const current = widths.map((width) => width ?? remaining / flexibleCount);
+  const spare = current.map((width) => Math.max(0, width - narrowColumnWidth));
+  const total = current.reduce((sum, width) => sum + width, 0);
+  const totalSpare = spare.reduce((sum, width) => sum + width, 0);
+  const ratio = Math.max(0, total + newWidth - available) / totalSpare;
+  const result: (number | null)[] = current.map((width, index) =>
+    Math.floor(width - spare[index] * ratio)
+  );
+  result.splice(position, 0, newWidth);
+
+  // The last column fills the space that is left after rounding.
+  result[result.length - 1] = null;
+  return result;
+}

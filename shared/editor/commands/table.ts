@@ -3,6 +3,7 @@ import type { Node, NodeType } from "prosemirror-model";
 import { Slice } from "prosemirror-model";
 import type { Command, EditorState, Transaction } from "prosemirror-state";
 import { TextSelection } from "prosemirror-state";
+import type { EditorView } from "prosemirror-view";
 import {
   CellSelection,
   addRow,
@@ -26,6 +27,7 @@ import { isCurrency, parseCurrency } from "../../utils/currency";
 import { parseDate } from "../../utils/date";
 import { isIPv4Address, parseIPv4 } from "../../utils/ip";
 import { chainTransactions } from "../lib/chainTransactions";
+import { getColumnWidthsAfterInsert } from "../lib/table";
 import {
   getFilteredTableRows,
   openTableFilterMenu,
@@ -47,6 +49,7 @@ import {
   getColumnIndex,
   tableHasRowspan,
 } from "../queries/table";
+import { EditorStyleHelper } from "../styles/EditorStyleHelper";
 import { type NodeAttrMark, TableLayout } from "../types";
 import { collapseSelection } from "./collapseSelection";
 import { RowSelection } from "../selection/RowSelection";
@@ -75,22 +78,124 @@ function restoreColumnSelection(
 }
 
 /**
- * Add a column to a table, moving the column filters after it.
+ * Add a column to a table, moving the column filters after it and making room
+ * for the column when the others have set widths.
  *
  * @param tr The transaction to update.
  * @param rect The table rect.
  * @param position The index to insert the column at.
+ * @param view The editor view, used to measure the space for the table.
  * @returns The transaction.
  */
-function addColumnWithFilters(
+function addColumnToTable(
   tr: Transaction,
   rect: TableRect,
-  position: number
+  position: number,
+  view?: EditorView
 ): Transaction {
-  return remapTableColumnFilters(
-    addColumn(tr, rect, position),
-    rect.tableStart - 1,
-    (column) => (column >= position ? column + 1 : column)
+  const widths = getColumnWidths(rect.table);
+  const tablePos = rect.tableStart - 1;
+
+  addColumn(tr, rect, position);
+
+  if (view && widths.some((width) => width !== null)) {
+    const newWidths = getColumnWidthsAfterInsert(
+      widths,
+      position,
+      getAvailableTableWidth(view, tablePos)
+    );
+    if (newWidths) {
+      setColumnWidths(tr, tablePos, newWidths);
+    }
+  }
+
+  return remapTableColumnFilters(tr, tablePos, (column) =>
+    column >= position ? column + 1 : column
+  );
+}
+
+/**
+ * Get the set width of each column in a table.
+ *
+ * @param table The table node.
+ * @returns The width of each column, null if it has no set width.
+ */
+function getColumnWidths(table: Node): (number | null)[] {
+  const map = TableMap.get(table);
+
+  return Array.from({ length: map.width }, (_, column) => {
+    // Merged cells can hide a width, so use the first row that has one.
+    for (let row = 0; row < map.height; row++) {
+      const pos = map.map[row * map.width + column];
+      const colwidth: number[] | null | undefined =
+        table.nodeAt(pos)?.attrs.colwidth;
+      const width = colwidth?.[column - map.colCount(pos)];
+      if (width) {
+        return width;
+      }
+    }
+    return null;
+  });
+}
+
+/**
+ * Set the width of each column in a table.
+ *
+ * @param tr The transaction to update.
+ * @param tablePos The position of the table.
+ * @param widths The width of each column, null to remove the width.
+ */
+function setColumnWidths(
+  tr: Transaction,
+  tablePos: number,
+  widths: (number | null)[]
+): void {
+  const table = tr.doc.nodeAt(tablePos);
+  if (!table) {
+    return;
+  }
+
+  const map = TableMap.get(table);
+  new Set(map.map).forEach((pos) => {
+    const cell = table.nodeAt(pos);
+    if (!cell) {
+      return;
+    }
+
+    const left = map.colCount(pos);
+    const colwidth = widths
+      .slice(left, left + cell.attrs.colspan)
+      .map((width) => width ?? 0);
+    tr.setNodeAttribute(
+      tablePos + 1 + pos,
+      "colwidth",
+      colwidth.some((width) => width > 0) ? colwidth : null
+    );
+  });
+}
+
+/**
+ * Get the width that a table can use without scrolling.
+ *
+ * @param view The editor view.
+ * @param tablePos The position of the table.
+ * @returns The width in pixels, or 0 if the table is not rendered.
+ */
+function getAvailableTableWidth(view: EditorView, tablePos: number): number {
+  const dom = view.nodeDOM(tablePos);
+  const scrollable =
+    dom instanceof HTMLElement
+      ? dom.querySelector(`.${EditorStyleHelper.tableScrollable}`)
+      : null;
+  if (!scrollable) {
+    return 0;
+  }
+
+  const style = window.getComputedStyle(scrollable);
+  return (
+    scrollable.clientWidth -
+    (parseFloat(style.paddingLeft) || 0) -
+    (parseFloat(style.paddingRight) || 0)
   );
 }
 
@@ -739,7 +844,7 @@ export function addColumnBefore({ index }: { index?: number }): Command {
 
     chainTransactions(
       headerSpecialCase ? toggleHeader("column") : undefined,
-      (s, d) => !!d?.(addColumnWithFilters(s.tr, rect, position)),
+      (s, d) => !!d?.(addColumnToTable(s.tr, rect, position, view)),
       headerSpecialCase ? toggleHeader("column") : undefined,
       setCursorInCell(rect.tableStart, 0, position)
     )(state, dispatch, view);
@@ -794,7 +899,7 @@ export function addColumnAfter({ index }: { index?: number }): Command {
     const position = index !== undefined ? index + 1 : rect.right;
 
     chainTransactions(
-      (s, d) => !!d?.(addColumnWithFilters(s.tr, rect, position)),
+      (s, d) => !!d?.(addColumnToTable(s.tr, rect, position, view)),
       setCursorInCell(rect.tableStart, 0, position)
     )(state, dispatch, view);
 
