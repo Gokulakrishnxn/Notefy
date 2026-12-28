@@ -17,6 +17,7 @@ import Icon from "@shared/components/Icon";
 import { ellipsis, hover, s } from "@shared/styles";
 import { PropertyType } from "@shared/types";
 import { dateLocale, toISODate } from "@shared/utils/date";
+import type { GoogleCalendarEvent } from "@shared/utils/GoogleCalendarUtils";
 import type Document from "~/models/Document";
 import Button from "~/components/Button";
 import { useDropRef } from "~/components/DragAndDrop";
@@ -32,9 +33,18 @@ import useUserLocale from "~/hooks/useUserLocale";
 import { documentPath } from "~/utils/routeHelpers";
 import { EmptyView } from "../EmptyView";
 import { COMPACT_VIEW_WIDTH } from "../ViewControls";
+import { GoogleCalendarButton } from "./GoogleCalendarButton";
+import { groupEventsByDay } from "./googleEvents";
 import type { LayoutProps } from "./types";
+import { useGoogleCalendar } from "./useGoogleCalendar";
 
 const DAYS_SHOWN = 42;
+
+/** The most events from Google to show on a day, the rest is counted. */
+const EVENTS_SHOWN = 3;
+
+const noDocuments: Document[] = [];
+const noEvents: GoogleCalendarEvent[] = [];
 
 /** Shows documents on a month calendar, on the day of a date property. */
 export const CalendarLayout = observer(function CalendarLayout({
@@ -50,8 +60,17 @@ export const CalendarLayout = observer(function CalendarLayout({
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
 
   const property = database.dateProperty;
+  const first = startOfWeek(month, { locale });
+  const google = useGoogleCalendar(
+    collection,
+    first.getTime(),
+    addDays(first, DAYS_SHOWN).getTime()
+  );
+  const googleButton = (
+    <GoogleCalendarButton google={google} propertyId={property?.id} />
+  );
 
-  if (!property) {
+  if (!property && !google.isConnected) {
     return (
       <EmptyView
         icon={<CalendarIcon />}
@@ -65,22 +84,26 @@ export const CalendarLayout = observer(function CalendarLayout({
             {t("Add a date")}
           </Button>
         )}
+        {googleButton}
       </EmptyView>
     );
   }
 
-  const first = startOfWeek(month, { locale });
   const days = Array.from({ length: DAYS_SHOWN }, (_, i) => addDays(first, i));
   const byDay = new Map<string, Document[]>();
   for (const document of documents) {
-    const value = document.properties[property.id];
+    const value = property && document.properties[property.id];
     if (typeof value === "string") {
       byDay.set(value, [...(byDay.get(value) ?? []), document]);
     }
   }
 
+  const eventsByDay = groupEventsByDay(google.events, days);
+
   const agenda = days.filter(
-    (day) => isSameMonth(day, month) && byDay.has(toISODate(day))
+    (day) =>
+      isSameMonth(day, month) &&
+      (byDay.has(toISODate(day)) || eventsByDay.has(toISODate(day)))
   );
 
   return (
@@ -89,6 +112,12 @@ export const CalendarLayout = observer(function CalendarLayout({
         <MonthName aria-live="polite">
           {formatDate(month, "LLLL yyyy", { locale })}
         </MonthName>
+        {!property && can.update && (
+          <Button onClick={() => add(PropertyType.Date)} neutral borderOnHover>
+            {t("Add a date")}
+          </Button>
+        )}
+        {googleButton}
         <Button
           onClick={() => setMonth(startOfMonth(new Date()))}
           neutral
@@ -123,9 +152,10 @@ export const CalendarLayout = observer(function CalendarLayout({
               date={date}
               label={formatDate(day, "PPP", { locale })}
               isOutside={!isSameMonth(day, month)}
-              propertyId={property.id}
+              propertyId={property?.id}
               collectionId={collection.id}
-              documents={byDay.get(date) ?? []}
+              documents={byDay.get(date) ?? noDocuments}
+              events={eventsByDay.get(date) ?? noEvents}
               onCreate={onCreate}
             />
           );
@@ -138,6 +168,9 @@ export const CalendarLayout = observer(function CalendarLayout({
               <AgendaDate>{formatDate(day, "EEE, PP", { locale })}</AgendaDate>
               {byDay.get(toISODate(day))?.map((document) => (
                 <Entry key={document.id} document={document} />
+              ))}
+              {eventsByDay.get(toISODate(day))?.map((event) => (
+                <GoogleEntry key={event.id} event={event} />
               ))}
             </li>
           ))
@@ -156,9 +189,12 @@ type DayProps = {
   label: string;
   /** Whether the day is in the month before or after. */
   isOutside: boolean;
-  propertyId: string;
+  /** The property that holds the date, if the collection has one. */
+  propertyId?: string;
   collectionId: string;
   documents: Document[];
+  /** The events from the Google calendar of the user. */
+  events: GoogleCalendarEvent[];
   onCreate: LayoutProps["onCreate"];
 };
 
@@ -169,6 +205,7 @@ const Day = observer(function Day({
   propertyId,
   collectionId,
   documents,
+  events,
   onCreate,
 }: DayProps) {
   const { t } = useTranslation();
@@ -179,12 +216,16 @@ const Day = observer(function Day({
     canDrop: (item) => {
       const document = store.documents.get(item.id);
       return (
+        !!propertyId &&
         !!document &&
         document.collectionId === collectionId &&
         !!store.policies.abilities(document.id).update
       );
     },
     drop: async (item) => {
+      if (!propertyId) {
+        return;
+      }
       try {
         await store.documents.get(item.id)?.saveProperty(propertyId, date);
       } catch (_err) {
@@ -205,7 +246,7 @@ const Day = observer(function Day({
       $isOver={isOver}
     >
       <DayBar>
-        {onCreate && (
+        {onCreate && propertyId && (
           <AddButton
             aria-label={t("New page on {{ date }}", { date: label })}
             onClick={() => onCreate({ [propertyId]: date })}
@@ -217,11 +258,23 @@ const Day = observer(function Day({
           {Number(date.slice(-2))}
         </DayNumber>
       </DayBar>
-      {documents.length > 0 && <Dot aria-hidden />}
+      {(documents.length > 0 || events.length > 0) && <Dot aria-hidden />}
       <Entries>
         {documents.map((document) => (
           <Entry key={document.id} document={document} />
         ))}
+        {events.slice(0, EVENTS_SHOWN).map((event) => (
+          <GoogleEntry key={event.id} event={event} />
+        ))}
+        {events.length > EVENTS_SHOWN && (
+          <MoreLink
+            href={`https://calendar.google.com/calendar/r/day/${date.replace(/-/g, "/")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("{{ number }} more", { number: events.length - EVENTS_SHOWN })}
+          </MoreLink>
+        )}
       </Entries>
     </DayCell>
   );
@@ -253,12 +306,39 @@ const Entry = observer(function Entry({ document }: { document: Document }) {
   );
 });
 
+/** An event from Google Calendar, which opens there. */
+function GoogleEntry({ event }: { event: GoogleCalendarEvent }) {
+  const { t } = useTranslation();
+  const locale = dateLocale(useUserLocale());
+  const title = event.title || t("No title");
+
+  return (
+    <GoogleLink
+      href={event.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={title}
+    >
+      {!event.isAllDay && (
+        <EventTime>
+          {formatDate(new Date(event.start), "p", { locale })}
+        </EventTime>
+      )}
+      <EntryTitle>{title}</EntryTitle>
+    </GoogleLink>
+  );
+}
+
 const MonthBar = styled.div`
   display: flex;
   align-items: center;
   gap: 4px;
   margin-bottom: 8px;
   color: ${s("textTertiary")};
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    flex-wrap: wrap;
+  }
 `;
 
 const MonthName = styled.h2`
@@ -267,6 +347,11 @@ const MonthName = styled.h2`
   font-size: 15px;
   font-weight: 600;
   color: ${s("text")};
+
+  /* the buttons go on a line of their own */
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    flex-basis: 100%;
+  }
 `;
 
 const Grid = styled.div`
@@ -415,4 +500,51 @@ const EntryLink = styled(Link)<{ $isDragging: boolean }>`
 
 const EntryTitle = styled.span`
   ${ellipsis()}
+`;
+
+const GoogleLink = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  margin-bottom: 4px;
+  padding: 0 6px;
+  border-inline-start: 3px solid ${s("accent")};
+  border-radius: 4px;
+  font-size: 13px;
+  color: ${s("textSecondary")};
+  background: ${s("backgroundSecondary")};
+
+  &:${hover},
+  &:focus-visible {
+    outline: none;
+    color: ${s("text")};
+    background: ${s("listItemHoverBackground")};
+  }
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+`;
+
+const EventTime = styled.span`
+  flex-shrink: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: ${s("textTertiary")};
+`;
+
+const MoreLink = styled.a`
+  display: block;
+  width: fit-content;
+  padding: 0 6px;
+  font-size: 12px;
+  color: ${s("textTertiary")};
+
+  &:${hover},
+  &:focus-visible {
+    text-decoration: underline;
+  }
 `;

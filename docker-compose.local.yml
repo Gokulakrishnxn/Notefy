@@ -36,6 +36,9 @@ services:
       SMTP_DISABLE_STARTTLS: "true"
       SMTP_FROM_EMAIL: notefy@localhost.localdomain
       LOCAL_INBOX_URL: http://localhost:${MAILPIT_PORT:-8025}
+      # Optional, set these in a file named .env beside this one
+      GOOGLE_CALENDAR_CLIENT_ID: ${GOOGLE_CALENDAR_CLIENT_ID:-}
+      GOOGLE_CALENDAR_CLIENT_SECRET: ${GOOGLE_CALENDAR_CLIENT_SECRET:-}
     volumes:
       - files:/var/lib/notefy/data
     depends_on:

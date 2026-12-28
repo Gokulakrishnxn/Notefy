@@ -1,0 +1,6 @@
+{
+  "id": "google-calendar",
+  "name": "Google Calendar",
+  "priority": 16,
+  "description": "Shows Google Calendar events on collection calendars and adds dated pages to Google Calendar."
+}
