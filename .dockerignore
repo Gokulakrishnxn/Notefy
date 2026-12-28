@@ -15,6 +15,7 @@ crowdin.yml
 lint-staged.config.mjs
 build
 docker-compose.yml
+website
 node_modules
 .yarn
 **/*.test.ts
