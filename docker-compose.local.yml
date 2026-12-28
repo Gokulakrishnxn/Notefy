@@ -1,0 +1,76 @@
+# Runs Notefy on your own computer, see "Run it on your computer" in README.md.
+#
+#   docker compose -f docker-compose.local.yml up --build
+#
+# Then open http://localhost:3000. Only your computer can reach it. The keys
+# below are fixed so that it starts without setup, do not use this file to host
+# Notefy for other people.
+name: notefy
+
+services:
+  notefy:
+    build:
+      context: .
+      dockerfile: Dockerfile.base
+    command: ["node", "build/server/index.js"]
+    ports:
+      - "127.0.0.1:${NOTEFY_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      URL: http://localhost:${NOTEFY_PORT:-3000}
+      PORT: 3000
+      FORCE_HTTPS: "false"
+      ENABLE_UPDATES: "false"
+      WEB_CONCURRENCY: 1
+      SECRET_KEY: 6c6f63616c2d6f6e6c792d6e6f746566792d6465762d6b65792d303030303031
+      UTILS_SECRET: local-only-notefy
+      DATABASE_URL: postgres://notefy:notefy@postgres:5432/notefy
+      PGSSLMODE: disable
+      REDIS_URL: redis://redis:6379
+      FILE_STORAGE: local
+      FILE_STORAGE_LOCAL_ROOT_DIR: /var/lib/notefy/data
+      # Sign-in emails are caught by Mailpit, read them on http://localhost:8025
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_SECURE: "false"
+      SMTP_DISABLE_STARTTLS: "true"
+      SMTP_FROM_EMAIL: notefy@localhost.localdomain
+    volumes:
+      - files:/var/lib/notefy/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: notefy
+      POSTGRES_PASSWORD: notefy
+      POSTGRES_DB: notefy
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      # The TCP check only passes once the first-run setup is finished.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "notefy"]
+      interval: 3s
+      retries: 30
+
+  redis:
+    image: redis:8
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+
+volumes:
+  database:
+  files:
