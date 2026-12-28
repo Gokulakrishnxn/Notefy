@@ -80,4 +80,6 @@ yarn db:migrate --env test
 
 # License
 
+Notefy changes © 2026 Gokulakrishnan.
+
 Notefy is based on Outline, copyright General Outline, Inc., and is [BSL 1.1 licensed](LICENSE) like it. You can use it for yourself or your own team. The license does not allow offering it to others as a commercial document service.
