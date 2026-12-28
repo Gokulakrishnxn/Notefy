@@ -25,6 +25,7 @@ type UserPresentation = {
   role: UserRole;
   isSuspended: boolean;
   email?: string | null;
+  hasPassword?: boolean;
   language?: string;
   preferences?: UserPreferences | null;
   notificationSettings?: NotificationSettings;
@@ -52,6 +53,7 @@ export default function presentUser(
 
   if (options.includeDetails) {
     userData.email = user.email;
+    userData.hasPassword = !!user.passwordHash;
     userData.language = user.language || env.DEFAULT_LANGUAGE;
     // Unrecognized keys are omitted so that clients can safely send the object back.
     userData.preferences = user.preferences

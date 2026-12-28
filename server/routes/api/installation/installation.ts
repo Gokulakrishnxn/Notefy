@@ -9,6 +9,7 @@ import { Team, User } from "@server/models";
 import type { Context } from "@server/types";
 import { signIn } from "@server/utils/authentication";
 import { getVersion, getVersionInfo } from "@server/utils/getInstallationInfo";
+import { hashPassword } from "@server/utils/password";
 import * as T from "./schema";
 
 // Note: This entire router is only mounted in self-hosted installations.
@@ -19,7 +20,7 @@ router.post(
   validate(T.InstallationCreateSchema),
   transaction(),
   async (ctx: Context<T.InstallationCreateSchemaReq>) => {
-    const { teamName, userName, userEmail } = ctx.input.body;
+    const { teamName, userName, userEmail, password } = ctx.input.body;
     const { transaction } = ctx;
 
     // Check that this can only be called when there are no existing teams
@@ -36,9 +37,10 @@ router.post(
 
     const user = await User.createWithCtx(ctx, {
       name: userName,
-      email: userEmail,
+      email: userEmail.toLowerCase(),
       teamId: team.id,
       role: UserRole.Admin,
+      passwordHash: password ? await hashPassword(password) : null,
     });
 
     await signIn(ctx, "email", {

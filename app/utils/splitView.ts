@@ -74,6 +74,8 @@ const nonSplitViewPrefixes = [
   "/login",
   "/logout",
   "/create",
+  "/forgot-password",
+  "/reset-password",
   "/desktop-redirect",
   "/oauth",
   "/auth",

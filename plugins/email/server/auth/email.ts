@@ -1,15 +1,12 @@
 import Router from "@koa/router";
 import { errToString } from "@shared/utils/error";
 import { Client } from "@shared/types";
-import { parseDomain } from "@shared/utils/domains";
-import InviteAcceptedEmail from "@server/emails/templates/InviteAcceptedEmail";
 import SigninEmail from "@server/emails/templates/SigninEmail";
-import env from "@server/env";
 import { AuthorizationError } from "@server/errors";
 import Logger from "@server/logging/Logger";
 import { rateLimiter } from "@server/middlewares/rateLimiter";
 import validate from "@server/middlewares/validate";
-import { Event, User, Team } from "@server/models";
+import { User } from "@server/models";
 import type { Context } from "@server/types";
 import { RateLimiterStrategy } from "@server/utils/RateLimiter";
 import { VerificationCode } from "@server/utils/VerificationCode";
@@ -17,6 +14,7 @@ import { signIn } from "@server/utils/authentication";
 import { getTokenFromCookie } from "@server/utils/csrf";
 import { getUserForEmailSigninToken } from "@server/utils/jwt";
 import { getTeamFromContext } from "@server/utils/passport";
+import { acceptInvite, findUserByEmail, getTeamForSignin } from "../utils";
 import * as T from "./schema";
 import { CSRF } from "@shared/constants";
 
@@ -29,31 +27,12 @@ router.post(
   async (ctx: Context<T.EmailReq>) => {
     const { email, client, preferOTP } = ctx.input.body;
 
-    const domain = parseDomain(ctx.request.hostname);
-
-    let team: Team | null | undefined;
-    if (!env.isCloudHosted) {
-      team = await Team.scope("withAuthenticationProviders").findOne();
-    } else if (domain.custom) {
-      team = await Team.scope("withAuthenticationProviders").findOne({
-        where: { domain: domain.host.toLowerCase() },
-      });
-    } else if (domain.teamSubdomain) {
-      team = await Team.scope("withAuthenticationProviders").findOne({
-        where: { subdomain: domain.teamSubdomain },
-      });
-    }
-
+    const team = await getTeamForSignin(ctx);
     if (!team?.emailSigninEnabled) {
       throw AuthorizationError();
     }
 
-    const user = await User.scope("withAuthentications").findOne({
-      where: {
-        teamId: team.id,
-        email: email.toLowerCase(),
-      },
-    });
+    const user = await findUserByEmail(team.id, email);
 
     if (!user) {
       ctx.body = {
@@ -183,28 +162,7 @@ const emailCallback = async (ctx: Context<T.EmailCallbackReq>) => {
     return ctx.redirect("/?notice=user-suspended");
   }
 
-  if (user.isInvited) {
-    // The welcome email is sent in response to this event. The browser may have
-    // a session for another user, which must not be used.
-    await Event.create({
-      name: "users.invite_accepted",
-      userId: user.id,
-      actorId: user.id,
-      teamId: user.teamId,
-      ip: ctx.request.ip,
-    });
-
-    const inviter = await user.$get("invitedBy");
-    if (inviter) {
-      await new InviteAcceptedEmail({
-        to: inviter.email,
-        language: inviter.language,
-        inviterId: inviter.id,
-        invitedName: user.name,
-        teamUrl: user.team.url,
-      }).schedule();
-    }
-  }
+  await acceptInvite(ctx, user);
 
   // set cookies on response and redirect to team subdomain
   await signIn(ctx, "email", {

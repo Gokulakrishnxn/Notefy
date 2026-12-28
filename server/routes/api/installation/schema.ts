@@ -10,6 +10,12 @@ export const InstallationCreateSchema = BaseSchema.extend({
     userName: z.string().min(1).max(UserValidation.maxNameLength),
     /** User email */
     userEmail: z.email().max(UserValidation.maxEmailLength),
+    /** Password to sign in with, it can also be set later by email */
+    password: z
+      .string()
+      .min(UserValidation.minPasswordLength)
+      .max(UserValidation.maxPasswordLength)
+      .optional(),
   }),
 });
 

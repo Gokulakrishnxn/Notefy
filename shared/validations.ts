@@ -216,6 +216,12 @@ export const UserValidation = {
 
   /** The maximum length of the user email */
   maxEmailLength: 255,
+
+  /** The minimum length of a password */
+  minPasswordLength: 8,
+
+  /** The maximum length of a password */
+  maxPasswordLength: 128,
 };
 
 export const WebhookSubscriptionValidation = {

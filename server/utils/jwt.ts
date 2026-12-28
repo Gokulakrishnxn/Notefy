@@ -192,6 +192,45 @@ export async function getUserForEmailSigninToken(
 }
 
 /**
+ * Retrieves the user associated with a password reset token, validating the
+ * token's type and expiration. The token stops working once a password is set,
+ * as that replaces the secret it is signed with.
+ *
+ * @param token the password reset token to validate.
+ * @param options find options passed when loading the user.
+ * @returns the user associated with the token.
+ * @throws AuthenticationError if the token is invalid or expired.
+ */
+export async function getUserForPasswordResetToken(
+  token: string,
+  options: FindOptions<User> = {}
+): Promise<User> {
+  const payload = getJWTPayload(token);
+
+  if (payload.type !== "password-reset") {
+    throw AuthenticationError("Invalid token");
+  }
+
+  const createdAt = new Date(payload.createdAt);
+  if (!(createdAt > subMinutes(new Date(), 60))) {
+    throw AuthenticationError("Expired token");
+  }
+
+  const user = await User.findByPk(getUserId(payload), options);
+  if (!user) {
+    throw AuthenticationError("Invalid token");
+  }
+
+  try {
+    JWT.verify(token, user.jwtSecret);
+  } catch (_err) {
+    throw AuthenticationError("Invalid token");
+  }
+
+  return user;
+}
+
+/**
  * Retrieves the user and new email address associated with an email update
  * token, validating the token's type and expiration.
  *

@@ -2,11 +2,13 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { s } from "@shared/styles";
+import { UserValidation } from "@shared/validations";
 import ButtonLarge from "~/components/ButtonLarge";
 import ChangeLanguage from "~/components/ChangeLanguage";
 import Flex from "~/components/Flex";
 import Heading from "~/components/Heading";
 import Input from "~/components/Input";
+import { PasswordInput } from "~/components/PasswordInput";
 import Text from "~/components/Text";
 import { detectLanguage } from "~/utils/language";
 import { BackButton } from "./BackButton";
@@ -54,6 +56,19 @@ const WorkspaceSetup = ({ onBack }: { onBack?: () => void }) => {
             name="userEmail"
             type="email"
             label={t("Admin email")}
+            autoComplete="username"
+            required
+            flex
+          />
+          <PasswordInput
+            name="password"
+            label={t("Password")}
+            placeholder={t("At least {{ number }} characters", {
+              number: UserValidation.minPasswordLength,
+            })}
+            autoComplete="new-password"
+            minLength={UserValidation.minPasswordLength}
+            maxLength={UserValidation.maxPasswordLength}
             required
             flex
           />

@@ -10,6 +10,6 @@ export const Centered = styled(Flex).attrs({
   user-select: none;
   width: 90vw;
   height: 100%;
-  max-width: 320px;
+  max-width: min(320px, 90vw);
   margin: 0 auto;
 `;

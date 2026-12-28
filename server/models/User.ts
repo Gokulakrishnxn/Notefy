@@ -54,6 +54,7 @@ import { afterCommit } from "@server/storage/transaction";
 import type { Context, AppContext } from "@server/types";
 import { toHookContext } from "@server/context";
 import { VerificationCode } from "@server/utils/VerificationCode";
+import { hashPassword } from "@server/utils/password";
 import parseAttachmentIds from "@server/utils/parseAttachmentIds";
 import { CacheHelper } from "@server/utils/CacheHelper";
 import { normalizeIp } from "@server/utils/ip";
@@ -163,6 +164,12 @@ class User extends ParanoidModel<
   @Column(DataType.BLOB)
   @Encrypted
   jwtSecret: string;
+
+  /** The hashed password, or null when none has been set. */
+  @AllowNull
+  @Column(DataType.STRING)
+  @SkipChangeset
+  passwordHash: string | null;
 
   @IsDate
   @Column(DataType.DATE)
@@ -546,6 +553,20 @@ class User extends ParanoidModel<
   };
 
   /**
+   * Sets a new password. All sessions and emailed links stop working, so the
+   * current browser needs a new session afterwards.
+   *
+   * @param password The new password in plain text.
+   * @param options Save options.
+   * @returns The saved user.
+   */
+  setPassword = async (password: string, options?: SaveOptions) => {
+    this.passwordHash = await hashPassword(password);
+    User.setRandomJwtSecret(this);
+    return this.save(options);
+  };
+
+  /**
    * Returns a session token that is used to make API requests and is stored
    * in the client browser cookies to remain logged in.
    *
@@ -623,6 +644,22 @@ class User extends ParanoidModel<
         ip: ctx.request.ip,
         createdAt: new Date().toISOString(),
         type: "email-signin",
+      },
+      this.jwtSecret
+    );
+
+  /**
+   * Returns a temporary token that is used to choose a new password. It stops
+   * working once a password is set.
+   *
+   * @returns The password reset token.
+   */
+  getPasswordResetToken = () =>
+    JWT.sign(
+      {
+        id: this.id,
+        createdAt: new Date().toISOString(),
+        type: "password-reset",
       },
       this.jwtSecret
     );

@@ -336,7 +336,9 @@ function Authentication() {
           name="guestSignin"
           description={
             env.EMAIL_ENABLED
-              ? t("Allow members to sign in using their email address")
+              ? t(
+                  "Allow members to sign in using their email address and a password"
+                )
               : t("The server must have SMTP configured to enable this setting")
           }
         >

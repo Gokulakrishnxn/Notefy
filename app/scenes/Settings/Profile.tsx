@@ -4,20 +4,25 @@ import * as React from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { errToString } from "@shared/utils/error";
+import Button from "~/components/Button";
 import Heading from "~/components/Heading";
 import Input from "~/components/Input";
 import Scene from "~/components/Scene";
 import Text from "~/components/Text";
 import { UserChangeEmailDialog } from "~/components/UserDialogs";
 import env from "~/env";
+import useCurrentTeam from "~/hooks/useCurrentTeam";
 import useCurrentUser from "~/hooks/useCurrentUser";
 import useStores from "~/hooks/useStores";
 import { UserValidation } from "@shared/validations";
+import { ChangePasswordDialog } from "./components/ChangePasswordDialog";
 import ImageInput from "./components/ImageInput";
 import SettingRow from "./components/SettingRow";
 
 const Profile = () => {
   const user = useCurrentUser();
+  const team = useCurrentTeam();
+  const canUsePassword = env.EMAIL_ENABLED && team.guestSignin;
   const { dialogs } = useStores();
   const [name, setName] = React.useState<string>(user.name);
   const { t } = useTranslation();
@@ -63,6 +68,13 @@ const Profile = () => {
       content: (
         <UserChangeEmailDialog user={user} onSubmit={dialogs.closeAllModals} />
       ),
+    });
+  };
+
+  const handleChangePassword = () => {
+    dialogs.openModal({
+      title: user.hasPassword ? t("Change password") : t("Set password"),
+      content: <ChangePasswordDialog user={user} />,
     });
   };
 
@@ -120,13 +132,34 @@ const Profile = () => {
         </SettingRow>
 
         {env.EMAIL_ENABLED && (
-          <SettingRow border={false} label={t("Email address")} name="email">
+          <SettingRow
+            border={canUsePassword}
+            label={t("Email address")}
+            name="email"
+          >
             <Input
               type="email"
               value={user.email}
               readOnly
               onClick={handleChangeEmail}
             />
+          </SettingRow>
+        )}
+
+        {canUsePassword && (
+          <SettingRow
+            border={false}
+            label={t("Password")}
+            name="password"
+            description={
+              user.hasPassword
+                ? t("Used with your email address to sign in.")
+                : t("Set a password to sign in with your email address.")
+            }
+          >
+            <Button onClick={handleChangePassword} neutral>
+              {user.hasPassword ? t("Change password") : t("Set password")}
+            </Button>
           </SettingRow>
         )}
       </form>

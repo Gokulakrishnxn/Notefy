@@ -39,6 +39,10 @@ class User extends ParanoidModel implements Searchable {
   @observable
   name: string;
 
+  /** Whether a password has been set, only known for the current user. */
+  @observable
+  hasPassword?: boolean;
+
   @Field
   @observable
   color: string;

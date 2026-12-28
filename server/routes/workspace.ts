@@ -85,6 +85,8 @@ export async function getWorkspaceRenderOptions(
 const publicAppPaths = [
   "/",
   "/create",
+  "/forgot-password",
+  "/reset-password",
   "/logout",
   "/desktop-redirect",
   "/oauth/authorize",

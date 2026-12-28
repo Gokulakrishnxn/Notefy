@@ -35,6 +35,7 @@ services:
       SMTP_SECURE: "false"
       SMTP_DISABLE_STARTTLS: "true"
       SMTP_FROM_EMAIL: notefy@localhost.localdomain
+      LOCAL_INBOX_URL: http://localhost:${MAILPIT_PORT:-8025}
     volumes:
       - files:/var/lib/notefy/data
     depends_on:

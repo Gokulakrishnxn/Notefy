@@ -480,6 +480,19 @@ export class Environment {
   public SMTP_FROM_EMAIL = this.toOptionalString(environment.SMTP_FROM_EMAIL);
 
   /**
+   * The address of the test inbox that catches all emails, for a copy that runs
+   * on your own computer. The sign-in pages link to it.
+   */
+  @Public
+  @IsOptional()
+  @IsUrl({
+    protocols: ["http", "https"],
+    require_protocol: true,
+    require_tld: false,
+  })
+  public LOCAL_INBOX_URL = this.toOptionalString(environment.LOCAL_INBOX_URL);
+
+  /**
    * The reply-to address for emails sent from Outline. If unset the from
    * address is used by default.
    */
