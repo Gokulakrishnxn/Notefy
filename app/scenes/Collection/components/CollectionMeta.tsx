@@ -19,7 +19,7 @@ type Props = {
 };
 
 /**
- * A line of meta information about a collection, rendered directly beneath its
+ * A line of meta information about a collection, rendered directly above its
  * title to match the equivalent display for documents.
  */
 export const CollectionMeta = observer(function CollectionMeta_({
@@ -102,10 +102,14 @@ const IconLabel = styled(Flex)`
 `;
 
 const Meta = styled(HeaderMeta)`
-  margin-bottom: 16px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
 
   ${breakpoint("mobile", "tablet")`
     flex-direction: row;
+    line-height: 20px;
     flex-wrap: wrap;
     align-items: center;
 

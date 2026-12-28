@@ -28,17 +28,18 @@ export const GalleryLayout = observer(function GalleryLayout({
 const Grid = styled.ul`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
+  gap: 20px 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 
   @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 16px 10px;
   }
 `;
 
 const Fields = styled.div`
-  padding: 4px 6px 8px;
+  margin-inline: -8px;
+  padding: 4px 0;
 `;

@@ -3,6 +3,7 @@ import { PlusIcon } from "outline-icons";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { hover, s } from "@shared/styles";
+import { breakpoint } from "@shared/styles/breakpoint";
 import type Document from "~/models/Document";
 import { PropertyField } from "~/components/Properties/PropertyField";
 import {
@@ -84,9 +85,10 @@ const AddButton = styled.button<{ $isQuiet: boolean }>`
 `;
 
 const Wrapper = styled.div`
-  margin: -12px -6px 20px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid ${s("divider")};
+  margin: -12px 0 24px;
+  padding: 8px;
+  border: 1px solid ${s("divider")};
+  border-radius: 14px;
 
   @media print {
     ${AddButton} {
@@ -101,4 +103,8 @@ const Row = styled.div`
   align-items: start;
   gap: 4px;
   margin-bottom: 2px;
+
+  ${breakpoint("mobile", "tablet")`
+    grid-template-columns: 104px minmax(0, 1fr);
+  `};
 `;

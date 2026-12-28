@@ -199,7 +199,7 @@ function DocumentListItem(props: Props) {
       onMouseLeave={handleMouseLeave}
       onFocusCapture={handleFocusCapture}
     >
-      <Flex gap={4} auto>
+      <Flex gap={12} auto>
         <IconWrapper ref={iconRef}>
           {selectable && (
             <SelectButton
@@ -219,11 +219,13 @@ function DocumentListItem(props: Props) {
                 value={document.icon}
                 color={document.color ?? undefined}
                 initial={document.initial}
+                size={20}
               />
             ) : (
               <DocumentIcon
                 empty={document.isEmpty}
                 color={theme.textSecondary}
+                size={20}
               />
             )}
           </DocumentIconWrapper>
@@ -307,9 +309,13 @@ const IconWrapper = styled.div`
   position: relative;
   flex-shrink: 0;
   display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  width: 24px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-block: 3px;
+  border-radius: 50%;
+  background: ${s("backgroundSecondary")};
   /* Hug the icon rather than stretching to the height of the item, so that only
   clicks landing on the icon itself begin a selection – the remainder of the
   item navigates. */
@@ -327,8 +333,8 @@ const SelectButton = styled(NudeButton)<{
   $visible: boolean;
 }>`
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: 9px;
+  left: 9px;
   width: 18px;
   height: 18px;
   display: flex;
@@ -384,8 +390,8 @@ const DocumentLink = styled(Link)<{
   display: flex;
   align-items: center;
   margin: 2px -8px;
-  padding: 7px 8px;
-  border-radius: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
   max-height: 50vh;
   cursor: var(--pointer);
   transition: opacity 250ms ease;
@@ -464,13 +470,12 @@ const Heading = styled.span<{ rtl?: boolean }>`
   justify-content: ${(props) => (props.rtl ? "flex-end" : "flex-start")};
   align-items: center;
   margin-top: 0;
-  margin-bottom: 0.1em;
   white-space: nowrap;
   color: ${s("text")};
   font-family: ${s("fontFamily")};
-  font-weight: 500;
-  font-size: 15px;
-  line-height: 24px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 22px;
   gap: 4px;
 `;
 

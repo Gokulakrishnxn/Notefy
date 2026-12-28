@@ -5,16 +5,17 @@ import styled from "styled-components";
 import { breakpoint } from "@shared/styles/breakpoint";
 import { CollectionValidation } from "@shared/validations";
 import { isRTL } from "@shared/utils/rtl";
-import Heading from "~/components/Heading";
 import ContentEditable from "~/components/ContentEditable";
 import CollectionIcon from "~/components/Icons/CollectionIcon";
 import type Collection from "~/models/Collection";
 import { colorPalette } from "@shared/constants";
 import usePolicy from "~/hooks/usePolicy";
 import { observer } from "mobx-react";
+import { s } from "@shared/styles";
+import { CollectionMeta } from "./CollectionMeta";
 import lazyWithRetry from "@shared/utils/lazyWithRetry";
 
-const iconSize = 60;
+const iconSize = 40;
 
 const IconPicker = lazyWithRetry(() => import("~/components/IconPicker"));
 
@@ -54,7 +55,7 @@ export const Header = observer(function Header_({
   const dir = isRTL(collection.displayName) ? "rtl" : "ltr";
 
   return (
-    <StyledHeading dir={dir}>
+    <Wrapper dir={dir}>
       <HeaderIcon dir={dir}>
         {canEdit ? (
           <Suspense fallback={fallbackIcon}>
@@ -74,49 +75,64 @@ export const Header = observer(function Header_({
           fallbackIcon
         )}
       </HeaderIcon>
-      {canEdit ? (
-        <ContentEditable
-          value={collection.name}
-          onChange={handleTitleChange}
-          maxLength={CollectionValidation.maxNameLength}
-          dir="auto"
-        />
-      ) : (
-        collection.displayName
-      )}
-    </StyledHeading>
+      <Text>
+        <CollectionMeta collection={collection} />
+        <Title>
+          {canEdit ? (
+            <ContentEditable
+              value={collection.name}
+              onChange={handleTitleChange}
+              maxLength={CollectionValidation.maxNameLength}
+              dir="auto"
+            />
+          ) : (
+            collection.displayName
+          )}
+        </Title>
+      </Text>
+    </Wrapper>
   );
 });
 
-// Sits above the title and aligned to its start edge, at every screen size.
+// A tile beside the title, at every screen size.
 const HeaderIcon = styled(IconTitleWrapper)`
   position: static;
-  width: ${iconSize}px;
-  height: ${iconSize}px;
-  margin-inline-start: -4px;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: ${s("backgroundSecondary")};
   transform: none;
 
-  /* drawn icons have space around them, line the shape up with the title */
-  &:has(svg) {
-    margin-inline-start: -11px;
-  }
+  ${breakpoint("mobile", "tablet")`
+    width: 60px;
+    height: 60px;
+  `};
 `;
 
-const StyledHeading = styled(Heading)`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  position: relative;
-  font-size: 40px;
+const Text = styled.div`
+  flex: 1;
+  min-width: 0;
+`;
+
+const Title = styled.h1`
+  margin: 0;
+  font-size: 28px;
   font-weight: 700;
+  line-height: 36px;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+  color: ${s("text")};
+`;
+
+const Wrapper = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 20px;
 
   ${breakpoint("mobile", "tablet")`
-    &:has(> ${HeaderIcon}) {
-      margin-top: 20px;
-    }
-    font-size: 32px;
+    gap: 12px;
+    margin: 12px 0;
   `};
 `;

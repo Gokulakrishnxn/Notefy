@@ -31,9 +31,9 @@ const Wrapper = styled.div`
   align-items: center;
   margin-top: 8px;
   padding: 56px 24px;
-  border-radius: 10px;
+  border-radius: 14px;
   text-align: center;
-  background: ${s("sidebarBackground")};
+  background: ${s("backgroundSecondary")};
 `;
 
 const IconBox = styled.div`

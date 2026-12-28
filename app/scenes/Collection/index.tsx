@@ -54,7 +54,6 @@ import { ListToolbar } from "./components/ListToolbar";
 import Navigation, { CollectionTab, listTabs } from "./components/Navigation";
 import Notices from "./components/Notices";
 import Overview from "./components/Overview";
-import { CollectionMeta } from "./components/CollectionMeta";
 import { Header } from "./components/Header";
 import { COLLECTION_WIDTH } from "./constants";
 import usePersistedState from "~/hooks/usePersistedState";
@@ -219,7 +218,6 @@ const CollectionScene = observer(function CollectionScene_() {
             collection={collection}
             isEditing={isEditRoute || !user?.separateEditMode}
           />
-          <CollectionMeta collection={collection} />
 
           <PinnedDocuments
             pins={pins}

@@ -58,8 +58,11 @@ type Props = {
 };
 
 const lineHeight = "1.2";
-const fontSize = "2.5em";
-const iconSize = 72;
+const fontSize = "2em";
+
+/** The size of the tile that holds the icon. */
+const tileSize = 72;
+const iconSize = 40;
 
 function DocumentTitle({
   documentId,
@@ -254,7 +257,7 @@ function DocumentTitle({
       ref={mergeRefs([ref, externalRef])}
     >
       {can.update && !readOnly ? (
-        <TitleIcon dir={dir} $size={iconSize}>
+        <TitleIcon dir={dir} $size={tileSize} $hasIcon={!!icon}>
           <React.Suspense fallback={fallbackIcon}>
             <StyledIconPicker
               icon={icon ?? null}
@@ -271,7 +274,7 @@ function DocumentTitle({
           </React.Suspense>
         </TitleIcon>
       ) : icon ? (
-        <TitleIcon dir={dir} $size={iconSize} aria-hidden>
+        <TitleIcon dir={dir} $size={tileSize} $hasIcon aria-hidden>
           {fallbackIcon}
         </TitleIcon>
       ) : null}
@@ -291,12 +294,20 @@ const StyledIconPicker = styled(IconPicker)`
 `;
 
 // Sits above the title and aligned to its start edge, at every screen size.
-const TitleIcon = styled(IconTitleWrapper)<{ $size: number }>`
-  top: ${(props) => -props.$size - 8}px;
+const TitleIcon = styled(IconTitleWrapper)<{
+  $size: number;
+  $hasIcon: boolean;
+}>`
+  top: ${(props) => -props.$size - 12}px;
   height: ${(props) => props.$size}px;
   width: ${(props) => props.$size}px;
-  left: ${(props) => (props.dir === "rtl" ? "auto" : "-4px")};
-  right: ${(props) => (props.dir === "rtl" ? "-4px" : "auto")};
+  justify-content: ${(props) => (props.$hasIcon ? "center" : "flex-start")};
+  align-items: ${(props) => (props.$hasIcon ? "center" : "flex-end")};
+  left: ${(props) => (props.dir === "rtl" ? "auto" : "0")};
+  right: ${(props) => (props.dir === "rtl" ? "0" : "auto")};
+  border-radius: 14px;
+  background: ${(props) =>
+    props.$hasIcon ? props.theme.backgroundSecondary : "none"};
 `;
 
 const Title = styled(ContentEditable)<TitleProps>`
@@ -304,7 +315,7 @@ const Title = styled(ContentEditable)<TitleProps>`
   line-height: ${lineHeight};
   margin-top: ${(props) =>
     props.$containsIcon || !props.readOnly
-      ? "calc(var(--document-title-margin-top, 16px) + 80px)"
+      ? "calc(var(--document-title-margin-top, 16px) + 84px)"
       : "var(--document-title-margin-top, 16px)"};
   margin-bottom: 0.4em;
   font-size: ${fontSize};
@@ -343,7 +354,7 @@ const Title = styled(ContentEditable)<TitleProps>`
   ${breakpoint("tablet")`
     margin-top: ${(props: TitleProps) =>
       props.$containsIcon || !props.readOnly
-        ? "calc(var(--document-title-margin-top, 4vh) + 80px)"
+        ? "calc(var(--document-title-margin-top, 4vh) + 84px)"
         : "var(--document-title-margin-top, 8vh)"};
     margin-left: 0;
 

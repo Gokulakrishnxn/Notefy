@@ -241,7 +241,7 @@ const ColumnWrapper = styled.div<{ $color?: string; $isOver: boolean }>`
   max-width: 320px;
   gap: 8px;
   padding: 8px;
-  border-radius: 10px;
+  border-radius: 14px;
   background: ${(props) =>
     props.$color
       ? transparentize(props.theme.isDark ? 0.88 : 0.93, props.$color)
@@ -279,7 +279,7 @@ const Count = styled.span`
 const CardLink = styled(Link)<{ $isDragging: boolean }>`
   display: block;
   padding: 8px 4px 6px;
-  border-radius: 8px;
+  border-radius: 10px;
   color: ${s("text")};
   background: ${(props) =>
     props.theme.isDark ? props.theme.backgroundTertiary : "#FFFFFF"};

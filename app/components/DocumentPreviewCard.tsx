@@ -37,10 +37,10 @@ export const DocumentPreviewCard = observer(function DocumentPreviewCard({
             value={document.icon}
             color={document.color ?? undefined}
             initial={document.initial}
-            size={32}
+            size={40}
           />
         ) : (
-          <DocumentIcon empty={document.isEmpty} size={32} />
+          <DocumentIcon empty={document.isEmpty} size={40} />
         )}
       </CardIcon>
       <CardTitle>{document.displayTitle}</CardTitle>
@@ -60,49 +60,53 @@ export const DocumentPreviewCard = observer(function DocumentPreviewCard({
   );
 });
 
-const Card = styled(Link)`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 132px;
-  height: 100%;
-  overflow: hidden;
-  color: ${s("text")};
-  background: ${s("background")};
-  box-shadow: 0 0 0 1px ${s("divider")};
-  ${borderRadius(12)}
-  transition:
-    box-shadow 200ms ${surfaceEase},
-    transform 200ms ${surfaceEase};
+const CardIcon = styled.div`
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  color: ${s("textTertiary")};
+  background: ${s("backgroundSecondary")};
+  ${borderRadius(14)}
 
-  &:${hover} {
-    transform: translateY(-2px);
-    box-shadow:
-      0 0 0 1px ${s("inputBorder")},
-      0 6px 16px rgb(15 15 15 / 8%);
+  > * {
+    transition: transform 200ms ${surfaceEase};
   }
 `;
 
-const CardIcon = styled.div`
-  height: 32px;
-  margin: 14px 12px 0;
-  color: ${s("textTertiary")};
+const Card = styled(Link)`
+  display: block;
+  height: 100%;
+  color: ${s("text")};
+
+  &:focus-visible {
+    outline: none;
+
+    ${CardIcon} {
+      box-shadow: 0 0 0 2px ${s("accent")};
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:${hover} ${CardIcon} > * {
+      transform: translateY(-3px);
+    }
+  }
 `;
 
 const CardTitle = styled.div`
   ${truncateMultiline(2)}
-  margin: 8px 14px 0;
+  margin: 10px 2px 0;
   font-size: 14px;
-  font-weight: 500;
-  line-height: 1.35;
+  font-weight: 600;
+  line-height: 20px;
 `;
 
 const CardMeta = styled.div`
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: auto 14px 12px;
-  font-size: 12px;
+  margin: 4px 2px 0;
+  font-size: 13px;
   color: ${s("textTertiary")};
   white-space: nowrap;
 `;

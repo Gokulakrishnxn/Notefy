@@ -380,7 +380,7 @@ function IconButton({
 
 const Card = styled.li`
   border: 1px solid ${s("divider")};
-  border-radius: 8px;
+  border-radius: 14px;
   overflow: hidden;
 `;
 
