@@ -1,6 +1,6 @@
 import { observer } from "mobx-react";
 import { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { createPortal } from "react-dom";
 import {
   useParams,
   Switch,
@@ -19,13 +19,12 @@ import type DocumentsStore from "~/stores/DocumentsStore";
 import CenteredContent from "~/components/CenteredContent";
 import { CollectionBreadcrumb } from "~/components/CollectionBreadcrumb";
 import Heading from "~/components/Heading";
-import CollectionIcon from "~/components/Icons/CollectionIcon";
-import InputSearchPage from "~/components/InputSearchPage";
 import PlaceholderList from "~/components/List/Placeholder";
 import PaginatedDocumentList from "~/components/PaginatedDocumentList";
 import PinnedDocuments from "~/components/PinnedDocuments";
 import PlaceholderText from "~/components/PlaceholderText";
 import Scene from "~/components/Scene";
+import { TabsActions } from "~/components/Tabs";
 import { editCollection } from "~/actions/definitions/collections";
 import useCommandBarActions from "~/hooks/useCommandBarActions";
 import { useTrackLastVisitedPath } from "~/hooks/useLastVisitedPath";
@@ -46,7 +45,8 @@ import DropToImport from "./components/DropToImport";
 import Empty from "./components/Empty";
 import MembershipPreview from "./components/MembershipPreview";
 import { Database, databaseTabs } from "./components/Database";
-import Navigation, { CollectionTab } from "./components/Navigation";
+import { ListToolbar } from "./components/ListToolbar";
+import Navigation, { CollectionTab, listTabs } from "./components/Navigation";
 import Notices from "./components/Notices";
 import Overview from "./components/Overview";
 import { CollectionMeta } from "./components/CollectionMeta";
@@ -61,10 +61,10 @@ const CollectionScene = observer(function CollectionScene_() {
   const history = useHistory();
   const match = useRouteMatch();
   const location = useLocation();
-  const { t } = useTranslation();
   const user = useCurrentUser();
   const { documents, collections, shares, ui } = useStores();
   const [error, setError] = useState<Error | undefined>();
+  const [toolbar, setToolbar] = useState<HTMLElement | null>(null);
   const currentPath = location.pathname;
   useTrackLastVisitedPath(currentPath);
   const sidebarContext = useLocationSidebarContext();
@@ -150,6 +150,7 @@ const CollectionScene = observer(function CollectionScene_() {
   const tabParam = currentPath.split("/").pop();
   const layout =
     databaseTabs.find((tab) => tab === tabParam) ?? CollectionTab.Table;
+  const listTab = listTabs.find((tab) => tab === tabParam);
 
   const showOverview = can.update || hasDescription;
 
@@ -157,24 +158,8 @@ const CollectionScene = observer(function CollectionScene_() {
     <Scene
       centered={false}
       textTitle={collection.displayName}
-      left={
-        collection.isArchived ? (
-          <CollectionBreadcrumb collection={collection} />
-        ) : (
-          <InputSearchPage
-            source="collection"
-            placeholder={`${t("Search in collection")}…`}
-            label={t("Search in collection")}
-            collectionId={collection.id}
-          />
-        )
-      }
-      title={
-        <>
-          <CollectionIcon collection={collection} expanded />
-          &nbsp;{collection.displayName}
-        </>
-      }
+      left={<CollectionBreadcrumb collection={collection} />}
+      title={null}
       actions={
         <>
           {!collection.isPersonal && (
@@ -213,7 +198,21 @@ const CollectionScene = observer(function CollectionScene_() {
               onChangeTab={setCollectionTab}
               showOverview={showOverview}
               sidebarContext={sidebarContext}
+              listTab={listTab}
+              actions={<TabsActions ref={setToolbar} />}
             />
+            {toolbar &&
+              listTab &&
+              !collection.isArchived &&
+              createPortal(
+                <ListToolbar
+                  collection={collection}
+                  tab={listTab}
+                  onChangeTab={setCollectionTab}
+                  sidebarContext={sidebarContext}
+                />,
+                toolbar
+              )}
             <Switch>
               <Route path={collectionPath(collection)} exact>
                 <Redirect
@@ -254,7 +253,11 @@ const CollectionScene = observer(function CollectionScene_() {
                     collectionPath(collection, tab)
                   )}
                 >
-                  <Database collection={collection} layout={layout} />
+                  <Database
+                    collection={collection}
+                    layout={layout}
+                    toolbar={toolbar}
+                  />
                 </Route>
               )}
               {collection.isEmpty ? (

@@ -1,14 +1,14 @@
 import { observer } from "mobx-react";
-import { SortAscendingIcon, SortDescendingIcon } from "outline-icons";
+import { PlusIcon, SortAscendingIcon, SortDescendingIcon } from "outline-icons";
 import { useTranslation } from "react-i18next";
-import styled from "styled-components";
-import { hover, s } from "@shared/styles";
 import { PropertyType } from "@shared/types";
 import type Collection from "~/models/Collection";
+import Button from "~/components/Button";
 import NudeButton from "~/components/NudeButton";
 import { hasOptions, isGroupable } from "~/components/Properties/utils";
 import Tooltip from "~/components/Tooltip";
 import { CollectionTab } from "../Navigation";
+import { ViewSearch, ViewSelect } from "../ViewControls";
 import type { DatabaseView } from "./types";
 import { TITLE_SORT } from "./useDatabaseView";
 
@@ -19,6 +19,8 @@ type Props = {
   /** The text that titles must contain. */
   query: string;
   onQueryChange: (query: string) => void;
+  /** Creates a document, unset without permission. */
+  onCreate?: () => void;
 };
 
 /** Controls that sort, filter and group the documents of a database view. */
@@ -28,6 +30,7 @@ export const Toolbar = observer(function Toolbar({
   layout,
   query,
   onQueryChange,
+  onCreate,
 }: Props) {
   const { t } = useTranslation();
   const { view, update, find } = database;
@@ -39,8 +42,8 @@ export const Toolbar = observer(function Toolbar({
   const isDescending = view.sortDirection === "desc";
 
   return (
-    <Bar>
-      <Search
+    <>
+      <ViewSearch
         type="search"
         value={query}
         placeholder={`${t("Filter by title")}…`}
@@ -48,7 +51,7 @@ export const Toolbar = observer(function Toolbar({
         onChange={(event) => onQueryChange(event.target.value)}
       />
       {filterable.length > 0 && (
-        <Select
+        <ViewSelect
           aria-label={t("Filter")}
           value={
             filterProperty && view.filterOption
@@ -71,9 +74,9 @@ export const Toolbar = observer(function Toolbar({
               ))}
             </optgroup>
           ))}
-        </Select>
+        </ViewSelect>
       )}
-      <Select
+      <ViewSelect
         aria-label={t("Sort")}
         value={view.sortBy ?? ""}
         $active={!!view.sortBy}
@@ -88,7 +91,7 @@ export const Toolbar = observer(function Toolbar({
             {property.name}
           </option>
         ))}
-      </Select>
+      </ViewSelect>
       {view.sortBy && (
         <Tooltip content={isDescending ? t("Descending") : t("Ascending")}>
           <NudeButton
@@ -102,7 +105,7 @@ export const Toolbar = observer(function Toolbar({
         </Tooltip>
       )}
       {layout === CollectionTab.Board && groupable.length > 1 && (
-        <Select
+        <ViewSelect
           aria-label={t("Group by")}
           value={view.groupBy ?? groupable[0].id}
           onChange={(event) => update({ groupBy: event.target.value })}
@@ -112,10 +115,10 @@ export const Toolbar = observer(function Toolbar({
               {t("Group by {{ name }}", { name: property.name })}
             </option>
           ))}
-        </Select>
+        </ViewSelect>
       )}
       {layout === CollectionTab.Calendar && dates.length > 1 && (
-        <Select
+        <ViewSelect
           aria-label={t("Show by")}
           value={view.dateBy ?? dates[0].id}
           onChange={(event) => update({ dateBy: event.target.value })}
@@ -125,66 +128,13 @@ export const Toolbar = observer(function Toolbar({
               {t("Show by {{ name }}", { name: property.name })}
             </option>
           ))}
-        </Select>
+        </ViewSelect>
       )}
-    </Bar>
+      {onCreate && (
+        <Button icon={<PlusIcon />} onClick={onCreate}>
+          {t("New")}
+        </Button>
+      )}
+    </>
   );
 });
-
-const Bar = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  margin: 4px 0 12px;
-  color: ${s("textTertiary")};
-`;
-
-const Search = styled.input`
-  width: 180px;
-  height: 28px;
-  margin-inline-end: 4px;
-  padding: 0 8px;
-  border: 1px solid ${s("inputBorder")};
-  border-radius: 6px;
-  outline: none;
-  font-size: 13px;
-  color: ${s("text")};
-  background: ${s("background")};
-
-  &::placeholder {
-    color: ${s("placeholder")};
-  }
-
-  &:focus {
-    border-color: ${s("inputBorderFocused")};
-  }
-`;
-
-const Select = styled.select<{ $active?: boolean }>`
-  appearance: none;
-  field-sizing: content;
-  max-width: 200px;
-  height: 28px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  color: ${(props) =>
-    props.$active ? props.theme.accent : props.theme.textTertiary};
-  background: none;
-  cursor: var(--pointer);
-
-  &:${hover},
-  &:focus-visible {
-    outline: none;
-    background: ${s("listItemHoverBackground")};
-  }
-
-  option,
-  optgroup {
-    color: ${s("text")};
-    background: ${s("menuBackground")};
-  }
-`;

@@ -1,5 +1,15 @@
 import { observer } from "mobx-react";
+import {
+  BulletedListIcon,
+  CalendarIcon,
+  HomeIcon,
+  ImageIcon,
+  TableColumnsDistributeIcon,
+  TableIcon,
+} from "outline-icons";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import styled from "styled-components";
 import type Collection from "~/models/Collection";
 import { Tab, Tabs } from "~/components/Tabs";
 import { collectionPath } from "~/utils/routeHelpers";
@@ -19,6 +29,16 @@ export enum CollectionTab {
   Alphabetical = "alphabetical",
 }
 
+/** The tabs that list all documents, each in another order. */
+export const listTabs = [
+  CollectionTab.Recent,
+  CollectionTab.Popular,
+  CollectionTab.Updated,
+  CollectionTab.Published,
+  CollectionTab.Old,
+  CollectionTab.Alphabetical,
+];
+
 type Props = {
   /** The collection for which to render navigation tabs */
   collection: Collection;
@@ -28,6 +48,10 @@ type Props = {
   showOverview?: boolean;
   /** Contextual information for the sidebar */
   sidebarContext: SidebarContextType;
+  /** The order of the document list when it is shown, the tab for it links there. */
+  listTab?: CollectionTab;
+  /** Controls for the view, shown beside the tabs. */
+  actions?: ReactNode;
 };
 
 /**
@@ -39,6 +63,8 @@ const Navigation = observer(function Navigation({
   onChangeTab,
   showOverview,
   sidebarContext,
+  listTab = CollectionTab.Recent,
+  actions,
 }: Props) {
   const { t } = useTranslation();
 
@@ -52,34 +78,58 @@ const Navigation = observer(function Navigation({
   });
 
   return (
-    <Tabs>
+    <Tabs actions={actions}>
       {showOverview && (
         <Tab {...tabProps(CollectionTab.Overview)} exact={false}>
-          {t("Overview")}
+          <Label>
+            <HomeIcon size={20} />
+            {t("Overview")}
+          </Label>
         </Tab>
       )}
-      <Tab {...tabProps(CollectionTab.Recent)}>{t("Documents")}</Tab>
+      <Tab {...tabProps(listTab)}>
+        <Label>
+          <BulletedListIcon size={20} />
+          {t("Documents")}
+        </Label>
+      </Tab>
       {!collection.isArchived && (
         <>
-          <Tab {...tabProps(CollectionTab.Table)}>{t("Table")}</Tab>
-          <Tab {...tabProps(CollectionTab.Board)}>{t("Board")}</Tab>
-          <Tab {...tabProps(CollectionTab.Gallery)}>{t("Gallery")}</Tab>
-          <Tab {...tabProps(CollectionTab.Calendar)}>{t("Calendar")}</Tab>
-          <Tab {...tabProps(CollectionTab.Popular)}>{t("Popular")}</Tab>
-          <Tab {...tabProps(CollectionTab.Updated)}>
-            {t("Recently updated")}
+          <Tab {...tabProps(CollectionTab.Table)}>
+            <Label>
+              <TableIcon size={20} />
+              {t("Table")}
+            </Label>
           </Tab>
-          <Tab {...tabProps(CollectionTab.Published)}>
-            {t("Recently published")}
+          <Tab {...tabProps(CollectionTab.Board)}>
+            <Label>
+              <TableColumnsDistributeIcon size={20} />
+              {t("Board")}
+            </Label>
           </Tab>
-          <Tab {...tabProps(CollectionTab.Old)}>
-            {t("Least recently updated")}
+          <Tab {...tabProps(CollectionTab.Gallery)}>
+            <Label>
+              <ImageIcon size={20} />
+              {t("Gallery")}
+            </Label>
           </Tab>
-          <Tab {...tabProps(CollectionTab.Alphabetical)}>{t("A–Z")}</Tab>
+          <Tab {...tabProps(CollectionTab.Calendar)}>
+            <Label>
+              <CalendarIcon size={20} />
+              {t("Calendar")}
+            </Label>
+          </Tab>
         </>
       )}
     </Tabs>
   );
 });
+
+const Label = styled.span`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: -4px;
+`;
 
 export default Navigation;

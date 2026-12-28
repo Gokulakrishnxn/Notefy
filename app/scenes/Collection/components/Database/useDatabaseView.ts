@@ -1,8 +1,12 @@
 import { useMemo } from "react";
-import type { PropertyDefinition } from "@shared/types";
+import { PropertyType, type PropertyDefinition } from "@shared/types";
 import type Collection from "~/models/Collection";
 import type Document from "~/models/Document";
-import { sortByProperty, valueToIds } from "~/components/Properties/utils";
+import {
+  isGroupable,
+  sortByProperty,
+  valueToIds,
+} from "~/components/Properties/utils";
 import usePersistedState from "~/hooks/usePersistedState";
 import useStores from "~/hooks/useStores";
 
@@ -28,8 +32,9 @@ type ViewState = {
  * database views. Remembered on this device for each collection.
  *
  * @param collection the collection.
- * @returns the state, a function that changes part of it, and a function that
- * applies the sorting and filtering to documents.
+ * @returns the state, a function that changes part of it, the properties that
+ * boards and calendars use, and a function that applies the sorting and
+ * filtering to documents.
  */
 export function useDatabaseView(collection: Collection) {
   const { users } = useStores();
@@ -42,9 +47,22 @@ export function useDatabaseView(collection: Collection) {
     const find = (id: string | undefined): PropertyDefinition | undefined =>
       collection.propertySchema.find((property) => property.id === id);
 
+    const chosenGroup = find(view.groupBy);
+    const chosenDate = find(view.dateBy);
+
     return {
       view,
       find,
+      groupProperty:
+        chosenGroup && isGroupable(chosenGroup)
+          ? chosenGroup
+          : collection.propertySchema.find(isGroupable),
+      dateProperty:
+        chosenDate?.type === PropertyType.Date
+          ? chosenDate
+          : collection.propertySchema.find(
+              ({ type }) => type === PropertyType.Date
+            ),
       update: (changes: ViewState) => setView({ ...view, ...changes }),
       apply: (documents: Document[], query: string) => {
         const { sortBy, sortDirection = "asc", filterBy, filterOption } = view;

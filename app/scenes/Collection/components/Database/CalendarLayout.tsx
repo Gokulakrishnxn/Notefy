@@ -7,7 +7,7 @@ import {
   startOfWeek,
 } from "date-fns";
 import { observer } from "mobx-react";
-import { BackIcon, NextIcon, PlusIcon } from "outline-icons";
+import { BackIcon, CalendarIcon, NextIcon, PlusIcon } from "outline-icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -20,7 +20,6 @@ import { dateLocale, toISODate } from "@shared/utils/date";
 import type Document from "~/models/Document";
 import Button from "~/components/Button";
 import { useDropRef } from "~/components/DragAndDrop";
-import Empty from "~/components/Empty";
 import NudeButton from "~/components/NudeButton";
 import { usePropertySchema } from "~/components/Properties/usePropertySchema";
 import {
@@ -31,6 +30,8 @@ import usePolicy from "~/hooks/usePolicy";
 import useStores from "~/hooks/useStores";
 import useUserLocale from "~/hooks/useUserLocale";
 import { documentPath } from "~/utils/routeHelpers";
+import { EmptyView } from "../EmptyView";
+import { COMPACT_VIEW_WIDTH } from "../ViewControls";
 import type { LayoutProps } from "./types";
 
 const DAYS_SHOWN = 42;
@@ -48,24 +49,23 @@ export const CalendarLayout = observer(function CalendarLayout({
   const locale = dateLocale(useUserLocale());
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
 
-  const chosen = database.find(database.view.dateBy);
-  const property =
-    chosen?.type === PropertyType.Date
-      ? chosen
-      : collection.propertySchema.find(
-          ({ type }) => type === PropertyType.Date
-        );
+  const property = database.dateProperty;
 
   if (!property) {
     return (
-      <Setup>
-        <Empty>{t("A calendar needs a date to place documents on")}</Empty>
+      <EmptyView
+        icon={<CalendarIcon />}
+        title={t("Plan pages on a calendar")}
+        description={t(
+          "Add a date, such as a deadline or a release, to show each page on its day."
+        )}
+      >
         {can.update && (
           <Button onClick={() => add(PropertyType.Date)}>
             {t("Add a date")}
           </Button>
         )}
-      </Setup>
+      </EmptyView>
     );
   }
 
@@ -78,6 +78,10 @@ export const CalendarLayout = observer(function CalendarLayout({
       byDay.set(value, [...(byDay.get(value) ?? []), document]);
     }
   }
+
+  const agenda = days.filter(
+    (day) => isSameMonth(day, month) && byDay.has(toISODate(day))
+  );
 
   return (
     <>
@@ -127,6 +131,20 @@ export const CalendarLayout = observer(function CalendarLayout({
           );
         })}
       </Grid>
+      <Agenda>
+        {agenda.length ? (
+          agenda.map((day) => (
+            <li key={day.getTime()}>
+              <AgendaDate>{formatDate(day, "EEE, PP", { locale })}</AgendaDate>
+              {byDay.get(toISODate(day))?.map((document) => (
+                <Entry key={document.id} document={document} />
+              ))}
+            </li>
+          ))
+        ) : (
+          <AgendaDate as="li">{t("No pages this month")}</AgendaDate>
+        )}
+      </Agenda>
     </>
   );
 });
@@ -199,9 +217,12 @@ const Day = observer(function Day({
           {Number(date.slice(-2))}
         </DayNumber>
       </DayBar>
-      {documents.map((document) => (
-        <Entry key={document.id} document={document} />
-      ))}
+      {documents.length > 0 && <Dot aria-hidden />}
+      <Entries>
+        {documents.map((document) => (
+          <Entry key={document.id} document={document} />
+        ))}
+      </Entries>
     </DayCell>
   );
 });
@@ -231,13 +252,6 @@ const Entry = observer(function Entry({ document }: { document: Document }) {
     </EntryLink>
   );
 });
-
-const Setup = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-`;
 
 const MonthBar = styled.div`
   display: flex;
@@ -269,6 +283,11 @@ const Weekday = styled.div`
   font-size: 12px;
   text-align: end;
   color: ${s("textTertiary")};
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    padding: 4px 0;
+    text-align: center;
+  }
 `;
 
 const AddButton = styled(NudeButton)`
@@ -278,6 +297,8 @@ const AddButton = styled(NudeButton)`
     opacity: 1;
   }
 `;
+
+const Entries = styled.div``;
 
 const DayCell = styled.div<{ $isOutside: boolean; $isOver: boolean }>`
   min-height: 112px;
@@ -294,6 +315,47 @@ const DayCell = styled.div<{ $isOutside: boolean; $isOver: boolean }>`
   &:${hover} ${AddButton} {
     opacity: 1;
   }
+
+  /* titles do not fit in a narrow day, the list below the month has them */
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    min-height: 48px;
+    padding: 4px 2px;
+
+    ${AddButton}, ${Entries} {
+      display: none;
+    }
+  }
+`;
+
+const Dot = styled.span`
+  display: none;
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: ${s("accent")};
+  }
+`;
+
+const Agenda = styled.ul`
+  display: none;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    display: block;
+  }
+`;
+
+const AgendaDate = styled.div`
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: ${s("textTertiary")};
 `;
 
 const DayBar = styled.div`
@@ -302,11 +364,20 @@ const DayBar = styled.div`
   height: 24px;
   margin-bottom: 4px;
   color: ${s("textTertiary")};
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    justify-content: center;
+  }
 `;
 
 const DayNumber = styled.span<{ $isToday: boolean }>`
   min-width: 24px;
   margin-inline-start: auto;
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    margin-inline-start: 0;
+  }
+
   border-radius: 12px;
   font-size: 13px;
   line-height: 24px;
@@ -334,6 +405,12 @@ const EntryLink = styled(Link)<{ $isDragging: boolean }>`
     0 0 0 1px ${s("divider")},
     0 1px 2px rgb(15 15 15 / 5%);
   opacity: ${(props) => (props.$isDragging ? 0.4 : 1)};
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
 `;
 
 const EntryTitle = styled.span`

@@ -2,6 +2,7 @@ import { IconTitleWrapper } from "@shared/components/Icon";
 import { first } from "es-toolkit/compat";
 import { Suspense, useCallback } from "react";
 import styled from "styled-components";
+import { breakpoint } from "@shared/styles/breakpoint";
 import { CollectionValidation } from "@shared/validations";
 import { isRTL } from "@shared/utils/rtl";
 import Heading from "~/components/Heading";
@@ -13,7 +14,7 @@ import usePolicy from "~/hooks/usePolicy";
 import { observer } from "mobx-react";
 import lazyWithRetry from "@shared/utils/lazyWithRetry";
 
-const iconSize = 72;
+const iconSize = 60;
 
 const IconPicker = lazyWithRetry(() => import("~/components/IconPicker"));
 
@@ -94,6 +95,11 @@ const HeaderIcon = styled(IconTitleWrapper)`
   height: ${iconSize}px;
   margin-inline-start: -4px;
   transform: none;
+
+  /* drawn icons have space around them, line the shape up with the title */
+  &:has(svg) {
+    margin-inline-start: -11px;
+  }
 `;
 
 const StyledHeading = styled(Heading)`
@@ -105,4 +111,12 @@ const StyledHeading = styled(Heading)`
   font-size: 40px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+
+  ${breakpoint("mobile", "tablet")`
+    &:has(> ${HeaderIcon}) {
+      margin-top: 20px;
+    }
+    font-size: 32px;
+  `};
 `;

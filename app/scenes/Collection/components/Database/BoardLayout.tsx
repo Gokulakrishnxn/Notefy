@@ -1,6 +1,6 @@
 import { transparentize } from "polished";
 import { observer } from "mobx-react";
-import { PlusIcon } from "outline-icons";
+import { PlusIcon, TableColumnsDistributeIcon } from "outline-icons";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
@@ -16,13 +16,8 @@ import type Collection from "~/models/Collection";
 import type Document from "~/models/Document";
 import Button from "~/components/Button";
 import { useDropRef } from "~/components/DragAndDrop";
-import Empty from "~/components/Empty";
 import { OptionTag } from "~/components/Properties/OptionTag";
-import {
-  isGroupable,
-  propertyColors,
-  selectedOptions,
-} from "~/components/Properties/utils";
+import { propertyColors, selectedOptions } from "~/components/Properties/utils";
 import { usePropertySchema } from "~/components/Properties/usePropertySchema";
 import type { DragObject } from "~/components/Sidebar/hooks/useDragAndDrop";
 import { useDragDocument } from "~/components/Sidebar/hooks/useDragAndDrop";
@@ -30,6 +25,8 @@ import usePolicy from "~/hooks/usePolicy";
 import useStores from "~/hooks/useStores";
 import { surfaceEase } from "~/styles/animations";
 import { documentPath } from "~/utils/routeHelpers";
+import { EmptyView } from "../EmptyView";
+import { bleedStyles, COMPACT_VIEW_WIDTH } from "../ViewControls";
 import { CardProperties } from "./CardProperties";
 import type { LayoutProps } from "./types";
 
@@ -43,22 +40,23 @@ export const BoardLayout = observer(function BoardLayout({
   const { t } = useTranslation();
   const can = usePolicy(collection);
   const { add } = usePropertySchema(collection);
-  const chosen = database.find(database.view.groupBy);
-  const property =
-    chosen && isGroupable(chosen)
-      ? chosen
-      : collection.propertySchema.find(isGroupable);
+  const property = database.groupProperty;
 
   if (!property) {
     return (
-      <Setup>
-        <Empty>{t("A board needs a status to make its columns from")}</Empty>
+      <EmptyView
+        icon={<TableColumnsDistributeIcon />}
+        title={t("Organize pages on a board")}
+        description={t(
+          "Add a status to give each step its own column, such as Not started, In progress and Done."
+        )}
+      >
         {can.update && (
           <Button onClick={() => add(PropertyType.Status)}>
             {t("Add a status")}
           </Button>
         )}
-      </Setup>
+      </EmptyView>
     );
   }
 
@@ -222,20 +220,18 @@ const Card = observer(function Card({
   );
 });
 
-const Setup = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-`;
-
 const Columns = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 16px;
+  ${bleedStyles}
+  padding-block: 4px 16px;
   outline: none;
+
+  /* one column at a time, with the next one in sight */
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    scroll-snap-type: x mandatory;
+  }
 `;
 
 const ColumnWrapper = styled.div<{ $color?: string; $isOver: boolean }>`
@@ -253,6 +249,11 @@ const ColumnWrapper = styled.div<{ $color?: string; $isOver: boolean }>`
   box-shadow: ${(props) =>
     props.$isOver ? `0 0 0 2px ${props.theme.accent} inset` : "none"};
   transition: box-shadow 120ms ease-out;
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
 `;
 
 const ColumnHeader = styled.div`
@@ -281,7 +282,7 @@ const CardLink = styled(Link)<{ $isDragging: boolean }>`
   border-radius: 8px;
   color: ${s("text")};
   background: ${(props) =>
-    props.theme.isDark ? props.theme.backgroundSecondary : "#FFFFFF"};
+    props.theme.isDark ? props.theme.backgroundTertiary : "#FFFFFF"};
   box-shadow:
     0 0 0 1px rgb(15 15 15 / 6%),
     0 2px 4px rgb(15 15 15 / 4%);

@@ -15,6 +15,7 @@ import {
 } from "~/components/Properties/PropertySettings";
 import usePolicy from "~/hooks/usePolicy";
 import { documentPath } from "~/utils/routeHelpers";
+import { bleedStyles, COMPACT_VIEW_WIDTH } from "../ViewControls";
 import type { LayoutProps } from "./types";
 
 /** Shows one document on each row, with a column for each property. */
@@ -87,7 +88,7 @@ export const TableLayout = observer(function TableLayout({
 });
 
 const Scroller = styled.div`
-  overflow-x: auto;
+  ${bleedStyles}
   outline: none;
 `;
 
@@ -121,6 +122,11 @@ const Heading = styled(Cell).attrs({ as: "th" })`
 
 const TitleHeading = styled(Heading)`
   width: 280px;
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    width: 200px;
+  }
+
   padding-inline-start: 6px;
   color: ${s("textTertiary")};
 `;
@@ -133,6 +139,10 @@ const AddHeading = styled(Heading)`
 
 const TitleCell = styled(Cell)`
   width: 280px;
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    width: 200px;
+  }
 `;
 
 const Row = styled.tr`
@@ -146,13 +156,19 @@ const TitleLink = styled(Link)`
   align-items: center;
   gap: 6px;
   max-width: 360px;
-  min-height: 30px;
+  min-height: 34px;
   padding: 0 6px;
   font-weight: 500;
   color: ${s("text")};
 
   svg {
     flex-shrink: 0;
+  }
+
+  /* leaves room for the first property on a phone */
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    width: 200px;
+    min-height: 44px;
   }
 `;
 

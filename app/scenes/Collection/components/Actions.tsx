@@ -1,5 +1,5 @@
 import { observer } from "mobx-react";
-import { EditIcon, PlusIcon, ShapesIcon } from "outline-icons";
+import { EditIcon, PlusIcon, SearchIcon, ShapesIcon } from "outline-icons";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import type Collection from "~/models/Collection";
@@ -13,6 +13,7 @@ import {
   collectionEditPath,
   collectionPath,
   newDocumentPath,
+  searchPath,
 } from "~/utils/routeHelpers";
 import useCurrentUser from "~/hooks/useCurrentUser";
 import type { SidebarContextType } from "~/components/Sidebar/components/SidebarContext";
@@ -80,6 +81,18 @@ function Actions({ collection, isEditing, sidebarContext }: Props) {
           <Button onClick={goBack}>{t("Done editing")}</Button>
         </Action>
       )}
+      <Action>
+        <Tooltip content={t("Search in collection")} side="bottom">
+          <Button
+            as={Link}
+            to={searchPath({ collectionId: collection.id, ref: "collection" })}
+            icon={<SearchIcon />}
+            aria-label={t("Search in collection")}
+            neutral
+            borderOnHover
+          />
+        </Tooltip>
+      </Action>
       {can.createDocument && (
         <Action>
           <Tooltip content={t("New from template")} side="bottom">

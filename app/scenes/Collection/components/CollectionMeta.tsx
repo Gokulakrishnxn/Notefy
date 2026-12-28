@@ -102,17 +102,20 @@ const IconLabel = styled(Flex)`
 `;
 
 const Meta = styled(HeaderMeta)`
-  // Aligns with the collection title, which is indented on mobile.
-  margin-inline-start: 16px;
+  margin-bottom: 16px;
 
   ${breakpoint("mobile", "tablet")`
-    // Icons have built-in padding, offset it so they align with stacked text.
-    ${IconLabel} svg {
-      margin-inline-start: -4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+
+    ${Separator} {
+      display: inline;
     }
   `}
 
-  ${breakpoint("tablet")`
-    margin-inline-start: 0;
-  `}
+  // Icons have built-in padding, offset it so they align with the title.
+  ${IconLabel}:first-child svg {
+    margin-inline-start: -3px;
+  }
 `;

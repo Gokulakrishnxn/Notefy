@@ -1,6 +1,7 @@
 import { observer } from "mobx-react";
 import styled from "styled-components";
 import { DocumentPreviewCard } from "~/components/DocumentPreviewCard";
+import { COMPACT_VIEW_WIDTH } from "../ViewControls";
 import { CardProperties } from "./CardProperties";
 import type { LayoutProps } from "./types";
 
@@ -31,6 +32,11 @@ const Grid = styled.ul`
   margin: 0;
   padding: 0;
   list-style: none;
+
+  @container (max-width: ${COMPACT_VIEW_WIDTH}px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 `;
 
 const Fields = styled.div`

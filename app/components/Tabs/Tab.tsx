@@ -65,6 +65,10 @@ const tabStyles = css`
   z-index: 0;
   min-height: ${MOBILE_TOUCH_TARGET}px;
 
+  &:focus-visible {
+    outline: 1px solid ${s("textTertiary")};
+  }
+
   ${breakpoint("tablet")`
     padding: 4px 10px;
     min-height: 0;
