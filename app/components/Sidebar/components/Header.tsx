@@ -187,7 +187,7 @@ const Button = styled.button<{ $isSpace?: boolean }>`
   ${(props) =>
     props.$isSpace &&
     css`
-      min-height: 30px;
+      min-height: 32px;
       font-size: 16px;
       font-weight: 600;
       color: ${props.theme.text};

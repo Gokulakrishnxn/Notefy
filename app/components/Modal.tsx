@@ -101,7 +101,9 @@ const Modal: React.FC<Props> = ({
                 </DesktopContent>
                 <Header>
                   <Dialog.Title asChild>
-                    <Text size="large">{resolvedTitle}</Text>
+                    <Text size="medium" weight="bold">
+                      {resolvedTitle}
+                    </Text>
                   </Dialog.Title>
                   <Tooltip content={t("Close")} shortcut="Esc">
                     <NudeButton onClick={onClose} aria-label={t("Close")}>
@@ -172,7 +174,7 @@ const MobileContent = styled(Scrollable)`
 `;
 
 const DesktopContent = styled(Scrollable)`
-  padding: 8px 24px 24px;
+  padding: 4px 20px 20px;
 `;
 
 const Centered = styled(Flex)`
@@ -224,11 +226,10 @@ const Back = styled(NudeButton)`
 `;
 
 const Header = styled(Flex)`
-  color: ${s("textSecondary")};
+  color: ${s("text")};
   align-items: center;
   justify-content: space-between;
-  font-weight: 600;
-  padding: 24px 24px 12px;
+  padding: 16px 16px 8px 20px;
   flex-shrink: 0;
   gap: 8px;
 
@@ -268,7 +269,7 @@ const Wrapper = styled.div<{
   align-items: flex-start;
   background: ${s("modalBackground")};
   box-shadow: ${s("modalShadow")};
-  ${borderRadius(10)}
+  ${borderRadius(12)}
   outline: none;
 
   ${NudeButton} {

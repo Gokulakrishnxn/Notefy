@@ -362,7 +362,7 @@ const Link = styled.a<{
   }
 
   ${breakpoint("tablet")`
-    padding-block: 2px;
+    padding-block: 4px;
     padding-inline: 12px 8px;
     font-size: 14px;
   `}

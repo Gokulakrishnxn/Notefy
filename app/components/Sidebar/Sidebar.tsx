@@ -9,6 +9,7 @@ import { Avatar } from "~/components/Avatar";
 import Flex from "~/components/Flex";
 import useCurrentUser from "~/hooks/useCurrentUser";
 import useEventListener from "~/hooks/useEventListener";
+import useCurrentTeam from "~/hooks/useCurrentTeam";
 import useMobile from "~/hooks/useMobile";
 import { useResizeHandle } from "~/hooks/useResizeHandle";
 import useStores from "~/hooks/useStores";
@@ -54,6 +55,7 @@ function Sidebar({
   const { ui } = useStores();
   const history = useHistory();
   const user = useCurrentUser({ rejectOnEmpty: false });
+  const team = useCurrentTeam({ rejectOnEmpty: false });
   const isMobile = useMobile();
   const width = ui.sidebarWidth;
   const sidebarIsClosed = ui.sidebarIsClosed;
@@ -273,7 +275,15 @@ function Sidebar({
             sidebarHoverBackground: theme.menuItemSelected,
             sidebarActiveBackground: theme.menuItemSelected,
           }
-        : theme,
+        : theme.isDark
+          ? theme
+          : {
+              ...theme,
+              sidebarBackground: theme.background,
+              sidebarHoverBackground: theme.listItemHoverBackground,
+              sidebarActiveBackground: theme.listItemHoverBackground,
+              sidebarText: theme.text,
+            },
     [isMobile, theme]
   );
 
@@ -308,13 +318,18 @@ function Sidebar({
             <AccountMenu>
               <SidebarButton
                 showMoreMenu
-                title={user.name}
+                title={
+                  <>
+                    {user.name}
+                    {team && <AccountTeam>{team.name}</AccountTeam>}
+                  </>
+                }
                 position="bottom"
                 image={
                   <Avatar
                     alt={t("Avatar of {{ name }}", { name: user.name })}
                     model={user}
-                    size={24}
+                    size={28}
                     showHoverCard={false}
                   />
                 }
@@ -388,6 +403,16 @@ const hoverStyles = (props: ContainerProps) => `
   ${ToggleButton} {
     opacity: 1;
   }
+`;
+
+const AccountTeam = styled.span`
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: ${s("textTertiary")};
 `;
 
 const Container = styled(Flex)<ContainerProps>`

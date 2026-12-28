@@ -27,7 +27,7 @@ import { useSidebarExpansion } from "./SidebarExpansionContext";
 import { useSidebarNavigation } from "./SidebarNavigation";
 
 // Approximate rendered row height, rows are measured once mounted.
-const ROW_HEIGHT = 30;
+const ROW_HEIGHT = 34;
 
 // Mount rows just outside the visible area so that scrolling stays smooth.
 const OVERSCAN = 10;
