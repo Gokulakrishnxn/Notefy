@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 env:
   NODE_ENV: test
@@ -24,11 +25,12 @@ jobs:
       # not used for pull requests from forks. They are reserved for the test jobs
       # that set the wall time of a CI run.
       runner: ${{ (github.repository_owner == 'outline' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-latest' }}
-      code: ${{ steps.filter.outputs.code }}
-      config: ${{ steps.filter.outputs.config }}
-      server: ${{ steps.filter.outputs.server }}
-      app: ${{ steps.filter.outputs.app }}
-      deps: ${{ steps.filter.outputs.deps }}
+      # A manual run has no changes to compare, so it runs every check.
+      code: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.code }}
+      config: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.config }}
+      server: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.server }}
+      app: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.app }}
+      deps: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.deps }}
     steps:
       - uses: actions/checkout@v5
       - uses: dorny/paths-filter@4512585405083f25c027a35db413c2b3b9006d50 # v2
