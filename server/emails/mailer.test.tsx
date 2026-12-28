@@ -3,7 +3,7 @@ import { Mailer } from "./mailer";
 import EmailLayout from "./templates/components/EmailLayout";
 
 const headStyles =
-  "#__bodyTable__{font-family:-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Roboto,Oxygen,sans-serif;font-size:16px;line-height:1.5}@media (prefers-color-scheme:dark){.email-button{background:#fff!important;color:#000!important}}";
+  "#__bodyTable__{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.5}@media (prefers-color-scheme:dark){.email-button{background:#fff!important;color:#000!important}}";
 
 const renderHtml = async (subject: string, lang?: string) => {
   const mailer = new Mailer();
