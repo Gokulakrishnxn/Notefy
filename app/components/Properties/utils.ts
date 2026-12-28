@@ -23,6 +23,30 @@ export const propertyColors: Record<PropertyColor, string> = {
 };
 
 /**
+ * Moves a property to the position of another one, which shifts to make room.
+ *
+ * @param properties the properties in their current order.
+ * @param id the id of the property to move.
+ * @param targetId the id of the property that is at the new position.
+ * @returns the properties in their new order.
+ */
+export function moveProperty(
+  properties: PropertyDefinition[],
+  id: string,
+  targetId: string
+): PropertyDefinition[] {
+  const property = properties.find((existing) => existing.id === id);
+  const index = properties.findIndex((existing) => existing.id === targetId);
+  if (!property || index === -1) {
+    return properties;
+  }
+
+  const result = properties.filter((existing) => existing.id !== id);
+  result.splice(index, 0, property);
+  return result;
+}
+
+/**
  * Whether the values of a property are chosen from its options.
  *
  * @param type the type of the property.

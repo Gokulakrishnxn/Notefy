@@ -13,6 +13,7 @@ import {
 } from "@shared/types";
 import { PropertyValidation } from "@shared/validations";
 import type Collection from "~/models/Collection";
+import { ArrowLeftIcon, ArrowRightIcon } from "~/components/Icons/ArrowIcon";
 import NudeButton from "~/components/NudeButton";
 import {
   Popover,
@@ -35,12 +36,15 @@ type NameProps = {
   collection: Collection;
   /** The property to show the name of. */
   property: PropertyDefinition;
+  /** Whether the name heads a column, which can be moved left or right. */
+  isColumn?: boolean;
 };
 
 /** The name of a property, which opens its settings when permitted. */
 export const PropertyName = observer(function PropertyName({
   collection,
   property,
+  isColumn,
 }: NameProps) {
   const can = usePolicy(collection);
   const [isOpen, setIsOpen] = React.useState(false);
@@ -70,6 +74,7 @@ export const PropertyName = observer(function PropertyName({
         <PropertyForm
           collection={collection}
           property={property}
+          isColumn={isColumn}
           onClose={() => setIsOpen(false)}
         />
       </PopoverContent>
@@ -77,13 +82,19 @@ export const PropertyName = observer(function PropertyName({
   );
 });
 
-function PropertyForm({
+const PropertyForm = observer(function PropertyForm({
   collection,
   property,
+  isColumn,
   onClose,
 }: NameProps & { onClose: () => void }) {
   const { t } = useTranslation();
-  const { update, remove } = usePropertySchema(collection);
+  const { update, remove, move } = usePropertySchema(collection);
+  const index = collection.propertySchema.findIndex(
+    ({ id }) => id === property.id
+  );
+  const previous = collection.propertySchema[index - 1];
+  const next = collection.propertySchema[index + 1];
   const options = property.options ?? [];
 
   const handleOptionChange = (option: PropertyOption) =>
@@ -170,6 +181,30 @@ function PropertyForm({
         </>
       )}
       <Separator />
+      {isColumn && previous && (
+        <Choice
+          type="button"
+          onClick={() => {
+            onClose();
+            void move(property.id, previous.id);
+          }}
+        >
+          <ArrowLeftIcon size={18} />
+          {t("Move left")}
+        </Choice>
+      )}
+      {isColumn && next && (
+        <Choice
+          type="button"
+          onClick={() => {
+            onClose();
+            void move(property.id, next.id);
+          }}
+        >
+          <ArrowRightIcon size={18} />
+          {t("Move right")}
+        </Choice>
+      )}
       <Choice
         type="button"
         onClick={() => {
@@ -182,7 +217,7 @@ function PropertyForm({
       </Choice>
     </>
   );
-}
+});
 
 type AddProps = {
   /** The collection to add the property to. */

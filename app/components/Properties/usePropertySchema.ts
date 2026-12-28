@@ -3,13 +3,13 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import type { PropertyDefinition, PropertyType } from "@shared/types";
 import type Collection from "~/models/Collection";
-import { createProperty } from "./utils";
+import { createProperty, moveProperty } from "./utils";
 
 /**
  * Functions that change the properties a collection defines.
  *
  * @param collection the collection to change, nothing is saved when undefined.
- * @returns functions to add, update and remove a property.
+ * @returns functions to add, update, remove and move a property.
  */
 export function usePropertySchema(collection: Collection | undefined) {
   const { t } = useTranslation();
@@ -53,5 +53,11 @@ export function usePropertySchema(collection: Collection | undefined) {
     [collection, save]
   );
 
-  return { add, update, remove };
+  const move = useCallback(
+    (id: string, targetId: string) =>
+      save(moveProperty(collection?.propertySchema ?? [], id, targetId)),
+    [collection, save]
+  );
+
+  return { add, update, remove, move };
 }
