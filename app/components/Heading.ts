@@ -6,7 +6,10 @@ const Heading = styled.h1<{ as?: string; centered?: boolean }>`
   display: flex;
   align-items: center;
   user-select: none;
-  ${(props) => (props.as ? "" : "margin-top: 16px; font-weight: 600;")}
+  ${(props) =>
+    props.as
+      ? ""
+      : "margin-top: 16px; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;"}
   ${(props) => (props.centered ? "text-align: center;" : "")}
 
   /* On mobile the title icon sits above the title, so leave room for it. */
@@ -17,7 +20,7 @@ const Heading = styled.h1<{ as?: string; centered?: boolean }>`
   `};
 
   ${breakpoint("tablet")`
-    ${(props: { as?: string }) => (props.as ? "" : "margin-top: 6vh;")}
+    ${(props: { as?: string }) => (props.as ? "" : "margin-top: 32px;")}
   `};
 `;
 
