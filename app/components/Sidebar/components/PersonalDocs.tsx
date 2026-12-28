@@ -1,6 +1,6 @@
 import { noop } from "es-toolkit/compat";
 import { observer } from "mobx-react";
-import { DocumentIcon, PlusIcon } from "outline-icons";
+import { DocumentIcon, PlusIcon, UserIcon } from "outline-icons";
 import { useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useHistory } from "react-router-dom";
@@ -165,6 +165,7 @@ export const PersonalDocs = observer(function PersonalDocs() {
           <Header
             id="personal"
             title={t("Personal")}
+            icon={<UserIcon size={16} />}
             actions={headerActions}
             primaryAction={canCreate ? newDocAction : undefined}
           >

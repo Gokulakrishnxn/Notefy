@@ -174,16 +174,16 @@ const DocumentLink = observer(function DocumentLink({
   const initial = document?.initial || node.title.charAt(0).toUpperCase();
   const isEmpty = document?.isEmpty;
 
-  // Rows at the top level of a section show the default icon, so that they
-  // align with the other rows in the sidebar.
+  // Documents without their own icon show the default one, so that every row in
+  // the sidebar aligns.
   const iconElement = React.useMemo(
     () =>
       icon ? (
         <Icon value={icon} color={color} initial={initial} />
-      ) : depth === 0 ? (
+      ) : (
         <DocumentIcon empty={isEmpty} />
-      ) : undefined,
-    [icon, color, initial, depth, isEmpty]
+      ),
+    [icon, color, initial, isEmpty]
   );
 
   const [{ isDragging }, drag] = useDragDocument(

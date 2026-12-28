@@ -110,7 +110,7 @@ function DraggableSection({ section, children }: Props) {
   const titles: Record<SidebarSection, string> = {
     [SidebarSection.Starred]: t("Starred"),
     [SidebarSection.SharedWithMe]: t("Shared with me"),
-    [SidebarSection.Collections]: t("Collections"),
+    [SidebarSection.Collections]: t("Company space"),
     [SidebarSection.Personal]: t("Personal"),
   };
 

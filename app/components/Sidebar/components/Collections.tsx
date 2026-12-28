@@ -1,5 +1,6 @@
 import fractionalIndex from "fractional-index";
 import { observer } from "mobx-react";
+import { TeamIcon } from "outline-icons";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
@@ -64,7 +65,8 @@ function Collections() {
       <Flex column>
         <Header
           id="collections"
-          title={t("Collections")}
+          title={t("Company space")}
+          icon={<TeamIcon size={16} />}
           actions={headerActions}
           primaryAction={createCollection}
         >
