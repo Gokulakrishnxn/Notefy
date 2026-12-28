@@ -44,6 +44,8 @@ export { default as OAuthAuthorizationCode } from "./oauth/OAuthAuthorizationCod
 
 export { default as OAuthClient } from "./oauth/OAuthClient";
 
+export { default as EnvFile } from "./EnvFile";
+
 export { default as Pin } from "./Pin";
 
 export { default as Reaction } from "./Reaction";

@@ -261,3 +261,17 @@ export const PropertyValidation = {
   /** The maximum number of options of a property */
   maxOptions: 100,
 };
+
+export const EnvFileValidation = {
+  /** The characters allowed in the name of an env file */
+  nameRegex: /^[a-zA-Z0-9._-]+$/,
+
+  /** The maximum length of the name */
+  maxNameLength: 100,
+
+  /** The maximum length of the content */
+  maxContentLength: 100_000,
+
+  /** The maximum number of env files in a collection */
+  maxPerCollection: 50,
+};

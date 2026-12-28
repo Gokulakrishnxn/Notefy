@@ -17,6 +17,7 @@ import presentIntegration from "./integration";
 import presentMembership from "./membership";
 import presentNavigationNode from "./navigationNode";
 import presentOAuthClient, { presentPublishedOAuthClient } from "./oauthClient";
+import presentEnvFile from "./envFile";
 import presentPin from "./pin";
 import presentPolicies from "./policy";
 import presentProviderConfig from "./providerConfig";
@@ -58,6 +59,7 @@ export {
   presentOAuthClient,
   presentPublishedOAuthClient,
   presentPublicTeam,
+  presentEnvFile,
   presentPin,
   presentPolicies,
   presentProviderConfig,

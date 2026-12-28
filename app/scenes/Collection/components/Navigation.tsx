@@ -4,14 +4,20 @@ import {
   CalendarIcon,
   HomeIcon,
   ImageIcon,
+  KeyIcon,
+  PlusIcon,
   TableColumnsDistributeIcon,
   TableIcon,
 } from "outline-icons";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
+import { hover, s } from "@shared/styles";
+import { breakpoint } from "@shared/styles/breakpoint";
 import type Collection from "~/models/Collection";
+import NudeButton from "~/components/NudeButton";
 import { Tab, Tabs } from "~/components/Tabs";
+import Tooltip from "~/components/Tooltip";
 import { collectionPath } from "~/utils/routeHelpers";
 import { type SidebarContextType } from "~/components/Sidebar/components/SidebarContext";
 
@@ -22,6 +28,7 @@ export enum CollectionTab {
   Board = "board",
   Gallery = "gallery",
   Calendar = "calendar",
+  Envs = "envs",
   Popular = "popular",
   Updated = "updated",
   Published = "published",
@@ -48,6 +55,10 @@ type Props = {
   showOverview?: boolean;
   /** Contextual information for the sidebar */
   sidebarContext: SidebarContextType;
+  /** Whether to show the tab for env files */
+  showEnvs?: boolean;
+  /** Callback when an env file should be added, it takes the button away when empty. */
+  onAddEnv?: () => void;
   /** The order of the document list when it is shown, the tab for it links there. */
   listTab?: CollectionTab;
   /** Controls for the view, shown beside the tabs. */
@@ -63,6 +74,8 @@ const Navigation = observer(function Navigation({
   onChangeTab,
   showOverview,
   sidebarContext,
+  showEnvs,
+  onAddEnv,
   listTab = CollectionTab.Recent,
   actions,
 }: Props) {
@@ -119,11 +132,53 @@ const Navigation = observer(function Navigation({
               {t("Calendar")}
             </Label>
           </Tab>
+          {showEnvs && (
+            <Tab {...tabProps(CollectionTab.Envs)}>
+              <Label>
+                <KeyIcon size={20} />
+                {t("Envs")}
+              </Label>
+            </Tab>
+          )}
+          {onAddEnv && (
+            <Tooltip content={t("Add envs")}>
+              <AddButton
+                size={28}
+                onClick={onAddEnv}
+                aria-label={t("Add envs")}
+              >
+                <PlusIcon size={20} />
+              </AddButton>
+            </Tooltip>
+          )}
         </>
       )}
     </Tabs>
   );
 });
+
+const AddButton = styled(NudeButton)`
+  display: inline-grid;
+  place-items: center;
+  vertical-align: top;
+  border-radius: 6px;
+  color: ${s("textTertiary")};
+
+  &:${hover},
+  &:focus-visible {
+    color: ${s("text")};
+    background: ${s("listItemHoverBackground")};
+  }
+
+  &:focus-visible {
+    outline: 1px solid ${s("textTertiary")};
+  }
+
+  ${breakpoint("mobile", "tablet")`
+    width: 44px;
+    height: 44px;
+  `};
+`;
 
 const Label = styled.span`
   display: flex;

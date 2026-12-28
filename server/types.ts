@@ -30,6 +30,7 @@ import type {
   UserMembership,
   UserPasskey,
   WebhookSubscription,
+  EnvFile,
   Pin,
   Star,
   Document,
@@ -437,6 +438,12 @@ export type TeamEvent = BaseEvent<Team> & {
   name: "teams.create" | "teams.update" | "teams.delete" | "teams.destroy";
 };
 
+export type EnvFileEvent = BaseEvent<EnvFile> & {
+  name: "envFiles.create" | "envFiles.update" | "envFiles.delete";
+  modelId: string;
+  collectionId: string;
+};
+
 export type PinEvent = BaseEvent<Pin> & {
   name: "pins.create" | "pins.update" | "pins.delete";
   modelId: string;
@@ -577,6 +584,7 @@ export type Event =
   | AccessRequestEvent
   | DocumentMovedEvent
   | DocumentGroupEvent
+  | EnvFileEvent
   | PinEvent
   | CommentEvent
   | StarEvent

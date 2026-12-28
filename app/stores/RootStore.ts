@@ -9,6 +9,7 @@ import CommentsStore from "./CommentsStore";
 import DialogsStore from "./DialogsStore";
 import DocumentPresenceStore from "./DocumentPresenceStore";
 import DocumentsStore from "./DocumentsStore";
+import EnvFilesStore from "./EnvFilesStore";
 import EventsStore from "./EventsStore";
 import EmojisStore from "./EmojiStore";
 import FileOperationsStore from "./FileOperationsStore";
@@ -57,6 +58,7 @@ export default class RootStore {
   oauthAuthentications: OAuthAuthenticationsStore;
   oauthClients: OAuthClientsStore;
   presence: DocumentPresenceStore;
+  envFiles: EnvFilesStore;
   pins: PinsStore;
   policies: PoliciesStore;
   revisions: RevisionsStore;
@@ -91,6 +93,7 @@ export default class RootStore {
     this.registerStore(NotificationsStore);
     this.registerStore(OAuthAuthenticationsStore, "oauthAuthentications");
     this.registerStore(OAuthClientsStore, "oauthClients");
+    this.registerStore(EnvFilesStore);
     this.registerStore(PinsStore);
     this.registerStore(PoliciesStore);
     this.registerStore(RevisionsStore);

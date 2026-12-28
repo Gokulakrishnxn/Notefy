@@ -290,6 +290,22 @@ allow(User, "pin", Collection, (user, collection) =>
   )
 );
 
+// Env files hold credentials, so reading them takes the permission to edit. A
+// personal collection has no page to show them on.
+allow(User, "manageEnvFiles", Collection, (user, collection) =>
+  and(
+    !!collection?.isActive,
+    !collection?.isPersonal,
+    isTeamMutable(user),
+    can(user, "readDocument", collection),
+    or(can(user, "updateDocument", collection), can(user, "update", collection))
+  )
+);
+
+allow(User, "manageProductionEnvFiles", Collection, (user, collection) =>
+  and(can(user, "manageEnvFiles", collection), can(user, "update", collection))
+);
+
 // Only the owner is a member of a personal collection, documents in it are
 // shared through document memberships instead.
 allow(User, "manageUsers", Collection, (user, collection) =>

@@ -1,6 +1,7 @@
 export * from "./attachments";
 export * from "./auth";
 export * from "./emoji";
+export * from "./envFiles";
 export * from "./fileOperations";
 export * from "./filters";
 export * from "./integrations";

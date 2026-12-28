@@ -1,6 +1,7 @@
 import { observer } from "mobx-react";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import {
   useParams,
   Switch,
@@ -30,8 +31,10 @@ import useCommandBarActions from "~/hooks/useCommandBarActions";
 import { useTrackLastVisitedPath } from "~/hooks/useLastVisitedPath";
 import { useLocationSidebarContext } from "~/hooks/useLocationSidebarContext";
 import { usePinnedDocuments } from "~/hooks/usePinnedDocuments";
+import { useComputed } from "~/hooks/useComputed";
 import usePolicy from "~/hooks/usePolicy";
 import useStores from "~/hooks/useStores";
+import Logger from "~/utils/Logger";
 import { NotFoundError } from "~/utils/errors";
 import {
   collectionEditPath,
@@ -45,6 +48,8 @@ import DropToImport from "./components/DropToImport";
 import Empty from "./components/Empty";
 import MembershipPreview from "./components/MembershipPreview";
 import { Database, databaseTabs } from "./components/Database";
+import { EnvFiles } from "./components/EnvFiles";
+import { EnvFileForm } from "./components/EnvFiles/EnvFileForm";
 import { ListToolbar } from "./components/ListToolbar";
 import Navigation, { CollectionTab, listTabs } from "./components/Navigation";
 import Notices from "./components/Notices";
@@ -62,7 +67,8 @@ const CollectionScene = observer(function CollectionScene_() {
   const match = useRouteMatch();
   const location = useLocation();
   const user = useCurrentUser();
-  const { documents, collections, shares, ui } = useStores();
+  const { t } = useTranslation();
+  const { dialogs, documents, collections, envFiles, shares, ui } = useStores();
   const [error, setError] = useState<Error | undefined>();
   const [toolbar, setToolbar] = useState<HTMLElement | null>(null);
   const currentPath = location.pathname;
@@ -133,6 +139,21 @@ const CollectionScene = observer(function CollectionScene_() {
     }
   }, [shares, collection]);
 
+  const collectionId = collection?.id;
+  const canManageEnvs = can.manageEnvFiles;
+  useEffect(() => {
+    if (collectionId && canManageEnvs) {
+      envFiles
+        .fetchInCollection(collectionId)
+        .catch((err) => Logger.error("Failed to load env files", toError(err)));
+    }
+  }, [envFiles, collectionId, canManageEnvs]);
+
+  const hasEnvs = useComputed(
+    () => !!collectionId && envFiles.inCollection(collectionId).length > 0,
+    [envFiles, collectionId]
+  );
+
   useCommandBarActions([editCollection], [ui.activeCollectionId ?? "none"]);
 
   if (!collection && error) {
@@ -153,6 +174,20 @@ const CollectionScene = observer(function CollectionScene_() {
   const listTab = listTabs.find((tab) => tab === tabParam);
 
   const showOverview = can.update || hasDescription;
+
+  const handleAddEnv = () => {
+    setCollectionTab(CollectionTab.Envs);
+    if (tabParam !== CollectionTab.Envs) {
+      history.push({
+        pathname: collectionPath(collection, CollectionTab.Envs),
+        state: { sidebarContext },
+      });
+    }
+    dialogs.openModal({
+      title: t("Add env file"),
+      content: <EnvFileForm collection={collection} />,
+    });
+  };
 
   return (
     <Scene
@@ -199,6 +234,10 @@ const CollectionScene = observer(function CollectionScene_() {
               showOverview={showOverview}
               sidebarContext={sidebarContext}
               listTab={listTab}
+              showEnvs={
+                canManageEnvs && (hasEnvs || tabParam === CollectionTab.Envs)
+              }
+              onAddEnv={canManageEnvs ? handleAddEnv : undefined}
               actions={<TabsActions ref={setToolbar} />}
             />
             {toolbar &&
@@ -260,6 +299,21 @@ const CollectionScene = observer(function CollectionScene_() {
                   />
                 </Route>
               )}
+              <Route path={collectionPath(collection, CollectionTab.Envs)}>
+                {canManageEnvs ? (
+                  <EnvFiles collection={collection} onAdd={handleAddEnv} />
+                ) : canManageEnvs === false ? (
+                  <Redirect
+                    to={{
+                      pathname: collectionPath(
+                        collection,
+                        CollectionTab.Recent
+                      ),
+                      state: { sidebarContext },
+                    }}
+                  />
+                ) : null}
+              </Route>
               {collection.isEmpty ? (
                 <Empty collection={collection} />
               ) : !collection.isArchived ? (
