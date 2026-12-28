@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notefy: Every app, documented</title>
+    <meta
+      name="description"
+      content="Name an app and Notefy sets up its docs. Tables, boards, calendars and env files in one calm workspace that you host yourself."
+    />
+    <meta property="og:title" content="Notefy: Every app, documented" />
+    <meta
+      property="og:description"
+      content="Name an app and Notefy sets up its docs. Tables, boards, calendars and env files in one calm workspace that you host yourself."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="images/icon-192.png" />
+    <link
+      rel="preload"
+      href="Inter.var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><svg
+            width="30"
+            height="30"
+            viewBox="205 205 615 615"
+            aria-hidden="true"
+          >
+            <path
+              fill="#191918"
+              fill-rule="evenodd"
+              d="M349 205h251l188 185v317a112 112 0 0 1-112 112H349a112 112 0 0 1-112-112V317a112 112 0 0 1 112-112Zm34 177v292h65V497l129 177h65V447h-65v112L448 382Z"
+            /></svg
+          >Notefy</a
+        >
+        <button
+          class="menu"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+        <nav class="links" id="links" aria-label="Main">
+          <a href="index.html#features">Features</a>
+          <a href="docs.html">Docs</a>
+          <a href="changelog.html">Changelog</a>
+          <a class="github" href="https://github.com/Gokulakrishnxn/Notefy"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"
+              /></svg
+            >GitHub</a
+          >
+          <a class="button" href="docs.html#quick-start">Get Notefy</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <svg class="crew" viewBox="14 0 392 184" aria-hidden="true">
+            <g transform="translate(20 62)">
+              <rect
+                x="4"
+                y="12"
+                width="92"
+                height="86"
+                rx="10"
+                fill="#fff"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M4 40V22q0-10 10-10h72q10 0 10 10v18Z"
+                fill="#f77f6e"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M28 4v16M72 4v16"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="35" cy="62" r="4" fill="#191918" />
+              <circle cx="65" cy="62" r="4" fill="#191918" />
+              <path
+                d="M43 77q7 6 14 0"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M30 98v10q0 4-7 4M68 98v10q0 4 7 4"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+            <g transform="translate(150 6)">
+              <path
+                d="M10 14Q10 4 20 4h64l30 30v104q0 10-10 10H20q-10 0-10-10Z"
+                fill="#fff"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M84 4v20q0 10 10 10h20"
+                fill="#cfe7fd"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="43" cy="66" r="4.5" fill="#191918" />
+              <circle cx="79" cy="66" r="4.5" fill="#191918" />
+              <path
+                d="M50 82q11 10 22 0"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M30 112h62M30 128h38"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M10 92Q-8 94-10 76M114 92q18-2 20-24"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M42 148v16q0 4-8 4M80 148v16q0 4 8 4"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+            <g transform="translate(306 54)">
+              <path
+                d="M46 70v50h18M46 100h13"
+                fill="none"
+                stroke="#191918"
+                stroke-width="13"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M46 70v50h18M46 100h13"
+                fill="none"
+                stroke="#ffc83d"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="46"
+                cy="40"
+                r="35"
+                fill="#ffc83d"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="35" cy="40" r="4" fill="#191918" />
+              <circle cx="59" cy="40" r="4" fill="#191918" />
+              <path
+                d="M41 53q6 5 12 0"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+            <path
+              d="M122 20v18M113 29h18M292 24l10-12M300 36h14"
+              fill="none"
+              stroke="#191918"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h1>Every app, documented.</h1>
+          <p class="lead">
+            Name an app and Notefy sets up its docs, from the first requirement
+            to the runbook. It runs on your own computer or server.
+          </p>
+          <div class="actions">
+            <a class="button" href="docs.html#quick-start">Get Notefy</a>
+            <a
+              class="button soft"
+              href="https://github.com/Gokulakrishnxn/Notefy"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"
+                /></svg
+              >View on GitHub</a
+            >
+          </div>
+        </div>
+        <div class="stage">
+          <div class="wrap film">
+            <video
+              class="shot"
+              src="images/demo.mp4"
+              poster="images/home.webp"
+              width="1440"
+              height="864"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Creating the docs of an app, then opening its table, board, gallery, calendar and env files"
+            ></video>
+            <button type="button" hidden>Pause</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="features">
+        <div class="wrap">
+          <h2>Start with the pages already there</h2>
+          <p class="lead">
+            Most docs never get written because the page is blank. In Notefy, it
+            isn’t.
+          </p>
+          <div class="bento">
+            <article class="card full sky">
+              <div class="copy">
+                <h3>Eight pages for every app</h3>
+                <p>
+                  Choose App docs, type a name, and each page is ready with its
+                  headings, tables and an owner to fill in.
+                </p>
+              </div>
+              <div class="art">
+                <ul class="pages">
+                  <li>
+                    <svg
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="#0075de"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m4 14 11-9 11 9M7 12v13h16V12M13 25v-7h4v7"
+                      /></svg
+                    >App overview
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="#d8412f"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="15" cy="15" r="11" />
+                      <circle cx="15" cy="15" r="4" /></svg
+                    >Product requirements
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="#1a8a5a"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="11" y="4" width="8" height="7" rx="1" />
+                      <rect x="3" y="19" width="8" height="7" rx="1" />
+                      <rect x="19" y="19" width="8" height="7" rx="1" />
+                      <path d="M15 11v4M7 19v-4h16v4" /></svg
+                    >Architecture
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="#7a4bc2"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m10 8-7 7 7 7M20 8l7 7-7 7M17 5l-4 20" /></svg
+                    >API reference
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="#c76a00"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M15 26V13M15 13 6 6M15 13l9-7M6 12V6h6M18 6h6v6"
+                      /></svg
+                    >Decision record
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="#0075de"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M15 8c-3-3-7-3-11-2v17c4-1 8-1 11 2 3-3 7-3 11-2V6c-4-1-8-1-11 2ZM15 8v17"
+                      /></svg
+                    >How-to guide
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="#d8412f"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M16 3 6 17h8l-1 10 11-15h-8Z" /></svg
+                    >Runbook
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="#1a8a5a"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 9l11-5 11 5v12l-11 5-11-5ZM4 9l11 5 11-5M15 14v12"
+                      /></svg
+                    >Release notes
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="card wide yellow">
+              <div class="copy">
+                <h3>Env files, out of the chat</h3>
+                <p>
+                  Paste a whole .env file into the app it belongs to. Values are
+                  encrypted when saved, and hidden until you show them.
+                </p>
+              </div>
+              <div class="art">
+                <div
+                  class="mini"
+                  role="img"
+                  aria-label="An env file with three hidden values"
+                >
+                  <div><b>.env.local</b><span>Development</span></div>
+                  <div><code>DATABASE_URL</code><span>••••••••</span></div>
+                  <div><code>REDIS_URL</code><span>••••••••</span></div>
+                  <div><code>LOG_LEVEL</code><span>••••••••</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card wide mint">
+              <div class="copy">
+                <h3>A company space and your own</h3>
+                <p>
+                  Share collections with everyone in the workspace. Keep
+                  personal docs where only you can see them.
+                </p>
+              </div>
+              <div class="art">
+                <div
+                  class="mini"
+                  role="img"
+                  aria-label="Collections in the company space, and a personal doc"
+                >
+                  <div><b>Company space</b><span>Shared</span></div>
+                  <div>Payments API<span>8 documents</span></div>
+                  <div><b>Personal</b><span>Only you</span></div>
+                  <div>Ideas for the next release<span>1 document</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card pink">
+              <div class="copy">
+                <h3>Write together</h3>
+                <p>
+                  Edit a page at the same time, leave comments, and go back to
+                  any earlier version.
+                </p>
+              </div>
+            </article>
+            <article class="card lilac">
+              <div class="copy">
+                <h3>Google Calendar</h3>
+                <p>
+                  See your events on a collection’s calendar, and add its dated
+                  pages to Google.
+                </p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="copy">
+                <h3>Good on a phone</h3>
+                <p>
+                  Boards, tables and pages fit small screens, in light and dark.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band warm" id="views">
+        <div class="wrap">
+          <h2>One set of pages, many ways to see it</h2>
+          <p class="lead">
+            Every collection also has an overview, a document list and a
+            gallery. Switching never moves or copies a page.
+          </p>
+          <div class="tabs" role="tablist" aria-label="Views">
+            <button
+              type="button"
+              role="tab"
+              id="tab-table"
+              aria-controls="view-table"
+              aria-selected="true"
+            >
+              Table
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-board"
+              aria-controls="view-board"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Board
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-calendar"
+              aria-controls="view-calendar"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Calendar
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-envs"
+              aria-controls="view-envs"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Envs
+            </button>
+          </div>
+          <div
+            class="panel"
+            role="tabpanel"
+            id="view-table"
+            aria-labelledby="tab-table"
+          >
+            <p>
+              Compare every page by status, type, owner and review date. Add
+              your own columns, then drag them into the order you like.
+            </p>
+            <img
+              class="shot"
+              src="images/table.webp"
+              width="1800"
+              height="1080"
+              loading="lazy"
+              alt="Table of eight pages with status, type, owner and review date columns"
+            />
+          </div>
+          <div
+            class="panel"
+            role="tabpanel"
+            id="view-board"
+            aria-labelledby="tab-board"
+            hidden
+          >
+            <p>
+              Group pages by status and drag a card when it moves from draft to
+              approved.
+            </p>
+            <img
+              class="shot"
+              src="images/board.webp"
+              width="1800"
+              height="1080"
+              loading="lazy"
+              alt="Board with cards grouped into draft, in review, approved and outdated"
+            />
+          </div>
+          <div
+            class="panel"
+            role="tabpanel"
+            id="view-calendar"
+            aria-labelledby="tab-calendar"
+            hidden
+          >
+            <p>
+              See what needs a review this month, with your Google Calendar
+              events beside it if you connect them.
+            </p>
+            <img
+              class="shot"
+              src="images/calendar.webp"
+              width="1800"
+              height="1080"
+              loading="lazy"
+              alt="Month calendar showing pages on their review date"
+            />
+          </div>
+          <div
+            class="panel"
+            role="tabpanel"
+            id="view-envs"
+            aria-labelledby="tab-envs"
+            hidden
+          >
+            <p>
+              Keep the variables of development, staging and production next to
+              the docs that explain them.
+            </p>
+            <img
+              class="shot"
+              src="images/envs.webp"
+              width="1800"
+              height="1080"
+              loading="lazy"
+              alt="Env files for development, staging and production with hidden values"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="code">
+        <div class="wrap split">
+          <div>
+            <h2>The code is public</h2>
+            <p class="lead">
+              Read it, change it, and run it for yourself or your team at no
+              cost.
+            </p>
+            <ul class="facts">
+              <li>
+                <b>Your data stays with you</b>Pages, files and accounts are
+                kept on your own computer or server.
+              </li>
+              <li>
+                <b>Built on Outline</b>The editor, search and permissions come
+                from a knowledge base that many teams already use.
+              </li>
+              <li>
+                <b>Source available</b>The Business Source License allows
+                everything except selling Notefy to others as a document
+                service. It becomes Apache 2.0 on December 22, 2030.
+              </li>
+            </ul>
+          </div>
+          <div class="window">
+            <h3>Run it with Docker</h3>
+            <div class="command">
+              <pre
+                tabindex="0"
+              ><code>git clone https://github.com/Gokulakrishnxn/Notefy.git
+cd Notefy
+docker compose -f docker-compose.local.yml up -d --build</code></pre>
+            </div>
+            <p>
+              Then open localhost:3000 and create your workspace. The first
+              build takes a while and needs about 8 GB of memory.
+            </p>
+            <div class="actions">
+              <a class="button soft" href="docs.html#quick-start"
+                >Read the quick start</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band warm">
+        <div class="wrap">
+          <div class="head">
+            <h2>Latest changes</h2>
+            <a class="button soft" href="changelog.html">See the changelog</a>
+          </div>
+          <div class="news">
+            <a href="changelog.html#home">
+              <div class="crop sky">
+                <img
+                  src="images/home-detail.webp"
+                  width="1120"
+                  height="570"
+                  loading="lazy"
+                  alt=""
+                />
+              </div>
+              <div class="copy">
+                <time datetime="2026-12-28">December 28, 2026</time>
+                <h3>A new home page</h3>
+                <p>Start a doc, an app or a collection from one place.</p>
+              </div>
+            </a>
+            <a href="changelog.html#google-calendar">
+              <div class="crop pink">
+                <img
+                  src="images/calendar-detail.webp"
+                  width="1120"
+                  height="570"
+                  loading="lazy"
+                  alt=""
+                />
+              </div>
+              <div class="copy">
+                <time datetime="2026-12-28">December 28, 2026</time>
+                <h3>Google Calendar</h3>
+                <p>Your events and your pages on the same month.</p>
+              </div>
+            </a>
+            <a href="changelog.html#envs">
+              <div class="crop yellow">
+                <img
+                  src="images/envs-detail.webp"
+                  width="1120"
+                  height="570"
+                  loading="lazy"
+                  alt=""
+                />
+              </div>
+              <div class="copy">
+                <time datetime="2026-12-28">December 28, 2026</time>
+                <h3>Env files</h3>
+                <p>Variables for each environment, beside the docs.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap faq">
+          <h2>Questions</h2>
+          <div>
+            <details>
+              <summary>Is Notefy free?</summary>
+              <p>
+                Yes, for yourself and your own team. You host it, so you only
+                pay for your own server if you use one.
+              </p>
+            </details>
+            <details>
+              <summary>Is it open source?</summary>
+              <p>
+                The code is public and you can change it, but the license is
+                source available, not an official open source license. The one
+                thing you cannot do is offer Notefy to others as a commercial
+                document service. The license changes to Apache 2.0, which is
+                open source, on December 22, 2030.
+              </p>
+            </details>
+            <details>
+              <summary>Where are my pages stored?</summary>
+              <p>
+                In a PostgreSQL database on the computer or server that runs
+                Notefy. Uploaded files are stored there too, unless you set up
+                S3 storage.
+              </p>
+            </details>
+            <details>
+              <summary>Can I bring my existing docs?</summary>
+              <p>
+                Yes. Choose Import on the home page to bring in documents, or
+                open Import in the settings to see the other services you can
+                import from.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need to know how to code?</summary>
+              <p>
+                Not to use it. To set it up, you install Docker Desktop and
+                paste three commands. The
+                <a href="docs.html#quick-start">quick start</a> shows each step.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="band sky end">
+        <div class="wrap">
+          <svg
+            class="crew"
+            style="width: 110px"
+            viewBox="132 0 164 182"
+            aria-hidden="true"
+          >
+            <g transform="translate(150 6)">
+              <path
+                d="M10 14Q10 4 20 4h64l30 30v104q0 10-10 10H20q-10 0-10-10Z"
+                fill="#fff"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M84 4v20q0 10 10 10h20"
+                fill="#cfe7fd"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="43" cy="66" r="4.5" fill="#191918" />
+              <circle cx="79" cy="66" r="4.5" fill="#191918" />
+              <path
+                d="M50 82q11 10 22 0"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M30 112h62M30 128h38"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M10 92Q-8 94-10 76M114 92q18-2 20-24"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M42 148v16q0 4-8 4M80 148v16q0 4 8 4"
+                fill="none"
+                stroke="#191918"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+          </svg>
+          <h2>Document your first app today</h2>
+          <p class="lead">Three commands, and eight pages waiting for you.</p>
+          <div class="actions">
+            <a class="button" href="docs.html#quick-start">Get Notefy</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="brand" href="index.html"
+              ><svg
+                width="30"
+                height="30"
+                viewBox="205 205 615 615"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#191918"
+                  fill-rule="evenodd"
+                  d="M349 205h251l188 185v317a112 112 0 0 1-112 112H349a112 112 0 0 1-112-112V317a112 112 0 0 1 112-112Zm34 177v292h65V497l129 177h65V447h-65v112L448 382Z"
+                /></svg
+              >Notefy</a
+            >
+            <p>A calm workspace for documenting your apps.</p>
+          </div>
+          <div>
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#features">Features</a></li>
+              <li><a href="index.html#views">Views</a></li>
+              <li><a href="changelog.html">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Docs</h2>
+            <ul>
+              <li><a href="docs.html#quick-start">Quick start</a></li>
+              <li><a href="docs.html#google-calendar">Google Calendar</a></li>
+              <li><a href="docs.html#hosting">Host for a team</a></li>
+              <li><a href="docs.html#problems">Fix a problem</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Code</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/Gokulakrishnxn/Notefy">GitHub</a>
+              </li>
+              <li>
+                <a href="https://github.com/Gokulakrishnxn/Notefy/issues"
+                  >Report a problem</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Gokulakrishnxn/Notefy/blob/main/LICENSE"
+                  >License</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="legal">
+          Notefy changes © 2026 Gokulakrishnan. Notefy is based on
+          <a href="https://github.com/outline/outline">Outline</a>, © General
+          Outline, Inc., and uses the same Business Source License 1.1. It is
+          not affiliated with Outline or Notion.
+        </p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>
