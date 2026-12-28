@@ -276,7 +276,7 @@ describe("POST /mcp/", () => {
       expect(result).toBeDefined();
       expect(result?.capabilities).toBeDefined();
       expect(result?.serverInfo?.name).toEqual("outline");
-      expect(result?.serverInfo?.title).toEqual("Outline");
+      expect(result?.serverInfo?.title).toEqual("Notefy");
       expect(result?.serverInfo?.websiteUrl).toMatch(/^https?:\/\//);
       expect(result?.serverInfo?.icons).toEqual([
         expect.objectContaining({
